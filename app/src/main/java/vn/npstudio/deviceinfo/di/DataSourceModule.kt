@@ -14,6 +14,8 @@ import vn.npstudio.deviceinfo.data.source.CpuInfoDataSource
 import vn.npstudio.deviceinfo.data.source.CpuInfoDataSourceImpl
 import vn.npstudio.deviceinfo.data.source.DeviceIdentifierDataSource
 import vn.npstudio.deviceinfo.data.source.DeviceIdentifierDataSourceImpl
+import vn.npstudio.deviceinfo.data.source.CameraDataSource
+import vn.npstudio.deviceinfo.data.source.CameraDataSourceImpl
 import vn.npstudio.deviceinfo.data.source.DisplayDataSource
 import vn.npstudio.deviceinfo.data.source.DisplayDataSourceImpl
 import vn.npstudio.deviceinfo.data.source.FeatureDataSource
@@ -58,6 +60,9 @@ abstract class DataSourceModule {
 
     @Binds
     abstract fun bindDisplayDataSource(impl: DisplayDataSourceImpl): DisplayDataSource
+
+    @Binds
+    abstract fun bindCameraDataSource(impl: CameraDataSourceImpl): CameraDataSource
 
     @Binds
     abstract fun bindCpuInfoDataSource(impl: CpuInfoDataSourceImpl): CpuInfoDataSource

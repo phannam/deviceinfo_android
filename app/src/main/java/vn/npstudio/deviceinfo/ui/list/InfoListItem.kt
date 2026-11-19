@@ -13,6 +13,11 @@ sealed interface InfoListItem {
         override val position: RowPosition get() = RowPosition.SINGLE
     }
 
+    data class Selector(val model: SelectorUiModel) : InfoListItem {
+        override val key: Any get() = "selector"
+        override val position: RowPosition get() = RowPosition.SINGLE
+    }
+
     data class Chart(val model: ChartUiModel) : InfoListItem {
         override val key: Any get() = "chart"
         override val position: RowPosition get() = RowPosition.SINGLE
@@ -42,6 +47,7 @@ sealed interface InfoListItem {
     companion object {
         fun from(state: InfoListUiState): List<InfoListItem> = buildList {
             state.hero?.let { add(Hero(it)) }
+            state.selector?.takeIf { it.options.isNotEmpty() }?.let { add(Selector(it)) }
             state.chart?.let { add(Chart(it)) }
             state.sections.forEachIndexed { index, section ->
                 val hasHeader = section.title != null

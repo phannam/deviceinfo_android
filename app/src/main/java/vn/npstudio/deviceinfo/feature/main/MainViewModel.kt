@@ -17,6 +17,7 @@ import vn.npstudio.deviceinfo.domain.model.TabPreferences
 import vn.npstudio.deviceinfo.domain.model.WindowSnapshot
 import vn.npstudio.deviceinfo.domain.repository.AppConfigRepository
 import vn.npstudio.deviceinfo.domain.repository.BatteryRepository
+import vn.npstudio.deviceinfo.domain.repository.CameraRepository
 import vn.npstudio.deviceinfo.domain.repository.CpuRepository
 import vn.npstudio.deviceinfo.domain.repository.DeviceInfoRepository
 import vn.npstudio.deviceinfo.domain.repository.DisplayRepository
@@ -27,6 +28,7 @@ import vn.npstudio.deviceinfo.domain.repository.NetworkRepository
 import vn.npstudio.deviceinfo.domain.repository.ScreenTestResultRepository
 import vn.npstudio.deviceinfo.domain.repository.SystemInfoRepository
 import vn.npstudio.deviceinfo.feature.battery.BatteryRowMapper
+import vn.npstudio.deviceinfo.feature.camera.CameraRowMapper
 import vn.npstudio.deviceinfo.feature.cpu.CpuRowMapper
 import vn.npstudio.deviceinfo.feature.device.DeviceRowMapper
 import vn.npstudio.deviceinfo.feature.display.DisplayRowMapper
@@ -47,6 +49,7 @@ class MainViewModel @Inject constructor(
     private val cpuRepository: CpuRepository,
     private val batteryRepository: BatteryRepository,
     private val displayRepository: DisplayRepository,
+    private val cameraRepository: CameraRepository,
     private val memoryRepository: MemoryRepository,
     private val networkRepository: NetworkRepository,
     private val storageRepository: StorageRepository,
@@ -102,6 +105,7 @@ class MainViewModel @Inject constructor(
                     ),
                 ),
                 ReportSection(MainTab.DISPLAY.titleRes, DisplayRowMapper.map(displayRepository.getDisplayInfo(), window)),
+                ReportSection(MainTab.CAMERA.titleRes, CameraRowMapper.map(cameraRepository.getCameras())),
                 ReportSection(MainTab.SCREEN_TEST.titleRes, ScreenTestRowMapper.map(screenTestResultRepository.result.value)),
             )
             _effects.send(MainUiEffect.Share(sections))

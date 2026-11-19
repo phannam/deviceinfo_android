@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One selectable card in item_info_selector; the selected card uses the hero colors. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:checkable="true"
+    android:minWidth="@dimen/selectorOptionMinWidth"
+    app:cardCornerRadius="@dimen/cardCornerRadius"
+    app:cardElevation="0dp"
+    app:checkedIcon="@null"
+    app:strokeWidth="0dp">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="@dimen/selectorOptionMinWidth"
+        android:orientation="vertical"
+        android:padding="@dimen/mediumGap">
+
+        <TextView
+            android:id="@+id/option_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            tools:text="12.2 MP · Back" />
+
+        <TextView
+            android:id="@+id/option_subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/tinyGap"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            tools:text="4032 × 3024" />
+
+        <TextView
+            android:id="@+id/option_detail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:alpha="0.8"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            tools:text="4.3 mm · f/1.7" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

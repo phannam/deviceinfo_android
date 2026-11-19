@@ -36,6 +36,7 @@ class AppConfigParserTest {
                 TabId.NETWORK,
                 TabId.STORAGE,
                 TabId.BATTERY,
+                TabId.CAMERA,
                 TabId.SCREEN_TEST,
             ),
             tabs.order,

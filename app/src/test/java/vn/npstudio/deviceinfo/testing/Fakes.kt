@@ -22,6 +22,18 @@ import vn.npstudio.deviceinfo.data.source.SysFsReader
 import vn.npstudio.deviceinfo.domain.model.BatteryHealth
 import vn.npstudio.deviceinfo.domain.model.BatteryInfo
 import vn.npstudio.deviceinfo.domain.model.BatteryStatus
+import vn.npstudio.deviceinfo.domain.model.CameraCapability
+import vn.npstudio.deviceinfo.domain.model.CameraControls
+import vn.npstudio.deviceinfo.domain.model.CameraHardwareLevel
+import vn.npstudio.deviceinfo.domain.model.CameraInfo
+import vn.npstudio.deviceinfo.domain.model.CameraOptics
+import vn.npstudio.deviceinfo.domain.model.CameraOutput
+import vn.npstudio.deviceinfo.domain.model.CameraRational
+import vn.npstudio.deviceinfo.domain.model.CameraSize
+import vn.npstudio.deviceinfo.domain.model.FloatSpan
+import vn.npstudio.deviceinfo.domain.model.IntSpan
+import vn.npstudio.deviceinfo.domain.model.LensFacing
+import vn.npstudio.deviceinfo.domain.model.LongSpan
 import vn.npstudio.deviceinfo.domain.model.CpuCluster
 import vn.npstudio.deviceinfo.domain.model.CpuCore
 import vn.npstudio.deviceinfo.domain.model.CpuCoreFrequency
@@ -51,6 +63,7 @@ import vn.npstudio.deviceinfo.domain.model.ThermalStatus
 import vn.npstudio.deviceinfo.domain.model.VendorDetails
 import vn.npstudio.deviceinfo.domain.model.WindowSnapshot
 import vn.npstudio.deviceinfo.domain.repository.BatteryRepository
+import vn.npstudio.deviceinfo.domain.repository.CameraRepository
 import vn.npstudio.deviceinfo.domain.repository.CpuRepository
 import vn.npstudio.deviceinfo.domain.repository.DeviceInfoRepository
 import vn.npstudio.deviceinfo.domain.repository.DisplayRepository
@@ -209,6 +222,88 @@ class FakeSystemInfoRepository(
 ) : SystemInfoRepository {
     override suspend fun getSystemInfo(): SystemInfo = info
     override fun observeUptime(): Flow<Long> = uptime
+}
+
+val sampleCameraInfo = CameraInfo(
+    id = "0",
+    facing = LensFacing.BACK,
+    hardwareLevel = CameraHardwareLevel.FULL,
+    flashAvailable = true,
+    capabilities = setOf(CameraCapability.BACKWARD_COMPATIBLE, CameraCapability.MANUAL_SENSOR, CameraCapability.RAW),
+    physicalCameraIds = emptyList(),
+    optics = CameraOptics(
+        focalLengthsMm = listOf(4.3f),
+        apertures = listOf(1.7f),
+        filterDensities = listOf(0f),
+        opticalStabilization = listOf("Off", "On"),
+        focusDistanceCalibration = "Calibrated",
+        minFocusDistanceDiopters = 10f,
+        hyperfocalDistanceDiopters = 0.5f,
+        sensorWidthMm = 5.64f,
+        sensorHeightMm = 4.23f,
+        pixelArraySize = CameraSize(4032, 3024),
+        colorFilterArrangement = "RGGB",
+        isoRange = IntSpan(50, 3200),
+        exposureTimeRangeNs = LongSpan(10_000L, 2_000_000_000L),
+        timestampSource = "Realtime",
+        orientationDegrees = 90,
+    ),
+    controls = CameraControls(
+        aeModes = listOf("Off", "On", "On auto flash"),
+        targetFpsRanges = listOf(IntSpan(15, 30), IntSpan(30, 30)),
+        compensationRange = IntSpan(-12, 12),
+        compensationStep = CameraRational(1, 6),
+        afModes = listOf("Off", "Auto", "Continuous picture"),
+        awbModes = listOf("Off", "Auto"),
+        antibandingModes = listOf("Auto"),
+        maxAeRegions = 1,
+        maxAfRegions = 1,
+        maxAwbRegions = 0,
+        effects = listOf("Off"),
+        sceneModes = emptyList(),
+        videoStabilizationModes = listOf("Off"),
+        aberrationModes = listOf("Fast"),
+        edgeModes = listOf("Off", "Fast"),
+        hotPixelModes = listOf("Fast"),
+        noiseReductionModes = listOf("Off", "Fast"),
+        faceDetectModes = listOf("Off", "Simple"),
+        maxFaceCount = 10,
+        testPatternModes = listOf("Off"),
+    ),
+    output = CameraOutput(
+        jpegSizes = listOf(CameraSize(4032, 3024), CameraSize(1920, 1080)),
+        videoSizes = listOf(CameraSize(3840, 2160), CameraSize(1920, 1080)),
+        thumbnailSizes = listOf(CameraSize(320, 240)),
+        maxOutputStreamsProc = 3,
+        maxOutputStreamsStalling = 1,
+        maxOutputStreamsRaw = 1,
+        partialResultCount = 1,
+        maxDigitalZoom = 8f,
+        zoomRatioRange = FloatSpan(1f, 8f),
+        croppingType = "Center only",
+    ),
+)
+
+val sampleFrontCameraInfo = sampleCameraInfo.copy(
+    id = "1",
+    facing = LensFacing.FRONT,
+    hardwareLevel = CameraHardwareLevel.LIMITED,
+    flashAvailable = false,
+    capabilities = setOf(CameraCapability.BACKWARD_COMPATIBLE),
+    optics = sampleCameraInfo.optics.copy(focalLengthsMm = listOf(2.6f), apertures = listOf(2.2f), minFocusDistanceDiopters = 0f),
+    output = sampleCameraInfo.output.copy(jpegSizes = listOf(CameraSize(3264, 2448))),
+)
+
+val sampleCameras = listOf(sampleCameraInfo, sampleFrontCameraInfo)
+
+class FakeCameraRepository(var cameras: List<CameraInfo> = sampleCameras) : CameraRepository {
+    var loadCount = 0
+        private set
+
+    override suspend fun getCameras(): List<CameraInfo> {
+        loadCount++
+        return cameras
+    }
 }
 
 class FakeDisplayRepository(var info: DisplayInfo = sampleDisplayInfo) : DisplayRepository {

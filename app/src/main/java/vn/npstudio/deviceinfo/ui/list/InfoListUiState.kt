@@ -7,6 +7,7 @@ data class InfoListUiState(
     val sections: List<InfoSection> = emptyList(),
     val hero: HeroUiModel? = null,
     val chart: ChartUiModel? = null,
+    val selector: SelectorUiModel? = null,
 ) {
     /** Every row in display order, without checklists. */
     val rows: List<InfoRowUiModel> get() = sections.flatMap { it.rows }

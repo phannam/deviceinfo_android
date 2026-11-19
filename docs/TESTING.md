@@ -67,7 +67,8 @@
   - `data/source/SystemPropertiesParserTest`: `getprop` output parsing,
     SELinux modes, partition flags.
   - `ui/list/InfoListItemTest`: flattening sections into hero / chart / header /
-    row / feature items, empty sections skipped, `reportRows()`.
+    row / feature items, selector after the hero only with options, empty
+    sections skipped, `reportRows()`.
   - `feature/display/DisplayRowMapperTest`: resolution and window rows,
     density bucket, estimated diagonal, ppi, resolution class, aspect ratio,
     screen timeout (minutes, seconds, never), HDR luminance hidden without HDR,
@@ -75,6 +76,16 @@
     values (including no window snapshot).
   - `feature/display/DisplayViewModelTest`: waits for the window snapshot, then
     sections and hero; an equal snapshot still reloads display values.
+  - `feature/camera/CameraRowMapperTest`: spec-sheet megapixels and JPEG ->
+    pixel array fallback, sensor diagonal, 35 mm equivalent, field of view,
+    pixel size, optical format, diopter conversions (fixed focus), exposure
+    time and compensation EV, selector cards (id added for a shared facing),
+    size list sheets, capabilities checklist, no-camera state, report rows.
+  - `feature/camera/CameraViewModelTest`: first camera, then selection; a
+    restored out-of-range index is clamped.
+  - `data/repository/CameraRepositoryImplTest`: back, front, external, unknown
+    order with stable ties. `data/source/CameraNamesTest`: mode names,
+    unknown codes, facing and hardware level codes.
   - `feature/device/DeviceViewModelTest`: `INITIAL` then loaded sections
     (Turbine); reload on resume only when the phone permission changed.
   - `feature/main/ShareReportRendererTest`: header and section layout with a
@@ -82,7 +93,7 @@
   - `feature/main/MainViewModelTest`: selected tab restored from
     `SavedStateHandle`; `visibleTabs` follows the tab settings; the selected
     tab is kept if visible, otherwise the first visible tab; the report
-    ignores the tab settings; share effect contains Device, System, CPU, Network, Storage, Battery, Display, Memory, and Screen Test (Not tested) sections; the Battery section uses the selected temperature unit.
+    ignores the tab settings; share effect contains Device, System, CPU, Network, Storage, Battery, Display, Camera, and Screen Test (Not tested) sections; the Battery section uses the selected temperature unit.
   - Shared helpers in `testing/`: `MainDispatcherRule`
     (`StandardTestDispatcher`), sample models, fake repositories and data sources, and
     `byLabel()` for row lookups (`rows[UiText.res(R.string.label_x)]`).

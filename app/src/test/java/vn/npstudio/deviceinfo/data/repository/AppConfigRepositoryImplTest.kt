@@ -73,6 +73,7 @@ class AppConfigRepositoryImplTest {
                 TabId.NETWORK,
                 TabId.STORAGE,
                 TabId.BATTERY,
+                TabId.CAMERA,
                 TabId.SCREEN_TEST,
             ),
             hidden = setOf(TabId.DEVICE),
@@ -80,7 +81,7 @@ class AppConfigRepositoryImplTest {
         assertEquals(expected, repository.tabs.value)
         assertEquals(expected, AppConfigRepositoryImpl(dataSource).tabs.value)
         assertEquals(
-            listOf(TabId.DISPLAY, TabId.SYSTEM, TabId.CPU, TabId.NETWORK, TabId.STORAGE, TabId.BATTERY, TabId.SCREEN_TEST),
+            listOf(TabId.DISPLAY, TabId.SYSTEM, TabId.CPU, TabId.NETWORK, TabId.STORAGE, TabId.BATTERY, TabId.CAMERA, TabId.SCREEN_TEST),
             expected.visible,
         )
     }

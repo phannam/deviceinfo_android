@@ -12,6 +12,7 @@ enum class MainTab(@param:StringRes val titleRes: Int, val id: TabId) {
     STORAGE(R.string.tab_storage, TabId.STORAGE),
     BATTERY(R.string.tab_battery, TabId.BATTERY),
     DISPLAY(R.string.tab_display, TabId.DISPLAY),
+    CAMERA(R.string.tab_camera, TabId.CAMERA),
     SCREEN_TEST(R.string.tab_screen_test, TabId.SCREEN_TEST),
     ;
 

@@ -48,6 +48,7 @@ class TabManagerViewModelTest {
                     TabId.STORAGE,
                     TabId.BATTERY,
                     TabId.DISPLAY,
+                    TabId.CAMERA,
                     TabId.SCREEN_TEST,
                 ),
                 awaitItem().items.map { it.id },

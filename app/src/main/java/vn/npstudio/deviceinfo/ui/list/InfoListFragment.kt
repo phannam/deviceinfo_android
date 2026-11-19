@@ -52,6 +52,9 @@ abstract class InfoListFragment : Fragment() {
     /** Called when the user picks a mode on the chart card. */
     protected open fun onChartModeSelected(index: Int) = Unit
 
+    /** Called when the user taps an unselected selector card. */
+    protected open fun onOptionSelected(index: Int) = Unit
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -68,6 +71,7 @@ abstract class InfoListFragment : Fragment() {
             onAction = ::onRowAction,
             onCopy = ::copyToClipboard,
             onChartMode = ::onChartModeSelected,
+            onOptionSelected = ::onOptionSelected,
         )
         binding.infoList.adapter = adapter
         // Live tabs rebind every second; skip the change cross-fade.

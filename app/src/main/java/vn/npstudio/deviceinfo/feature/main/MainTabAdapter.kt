@@ -5,6 +5,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import vn.npstudio.deviceinfo.feature.battery.BatteryFragment
+import vn.npstudio.deviceinfo.feature.camera.CameraFragment
 import vn.npstudio.deviceinfo.feature.cpu.CpuFragment
 import vn.npstudio.deviceinfo.feature.device.DeviceFragment
 import vn.npstudio.deviceinfo.feature.display.DisplayFragment
@@ -41,6 +42,7 @@ class MainTabAdapter(activity: FragmentActivity) : FragmentStateAdapter(activity
         MainTab.STORAGE -> StorageFragment()
         MainTab.BATTERY -> BatteryFragment()
         MainTab.DISPLAY -> DisplayFragment()
+        MainTab.CAMERA -> CameraFragment()
         MainTab.SCREEN_TEST -> ScreenTestFragment()
     }
 }

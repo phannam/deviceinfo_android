@@ -68,13 +68,24 @@ Compose is not part of the target architecture.
   permission needed), Density (dpi bucket, xdpi/ydpi with dp, logical and
   scaled density, font scale, smallest width) and Window (app window size from
   a `WindowSnapshot` measured by the UI).
+- Camera tab: horizontal camera cards (megapixels, facing, max resolution,
+  focal length and aperture; back cameras first) with a note that OEMs may hide
+  or merge lenses, then for the selected camera: Overview, Lens & focus
+  (focal lengths, derived 35 mm equivalent and diagonal field of view,
+  apertures, OIS, focus distances converted from diopters), Sensor (size,
+  approximate optical format, pixel array and pixel size, ISO, exposure time),
+  Exposure, focus & white balance, Image processing, Output (photo, video and
+  thumbnail sizes open in a list sheet; streams, zoom, cropping) and a
+  Capabilities checklist. Data: `CameraManager.getCameraCharacteristics`, read
+  once per subscription; no CAMERA permission, so keys gated behind it read as
+  unavailable. The selected camera index lives in `SavedStateHandle`.
 - Memory tab: `ActivityManager.MemoryInfo` polled every 2 s while visible;
   internal storage from `StorageStatsManager` (default volume) on each
   resume.
 - Screen Test tab: starts `ScreenTestActivity` (immersive, full brightness,
   cutout area covered) that draws 9 patterns with `ScreenTestPatternView`;
   the answers are kept in memory by `ScreenTestResultRepository`.
-- Shares a plain-text report (Device + System + CPU + Network + Storage + Battery + Display + Memory + Screen Test sections) through
+- Shares a plain-text report (Device + System + CPU + Network + Storage + Battery + Display + Camera + Screen Test sections) through
   the system share sheet.
 
 **Pattern: strict MVVM with Hilt**
@@ -113,6 +124,11 @@ DisplayFragment  doOnLayout -> WindowSnapshotReader (androidx.window, root inset
   -> DisplayViewModel.onWindowMeasured(snapshot)
        SharedFlow(replay 1).map { DisplayRowMapper.sections/hero(getDisplayInfo(), it) }
   -> DisplayRepository -> DisplayDataSource (DisplayManager, displayMetrics)
+
+CameraFragment  selector card click -> CameraViewModel.selectCamera(index)
+  -> CameraViewModel   combine(flow { getCameras() }, savedStateHandle.getStateFlow)
+       { CameraRowMapper.sections/selector(cameras[index], cameras) }
+  -> CameraRepository (sorts by facing) -> CameraDataSource (CameraManager, CameraNames)
 
 DeviceFragment  onResume -> DeviceViewModel.onResumed(); permission granted -> refresh()
   -> DeviceViewModel   reloads.mapLatest { DeviceRowMapper.sections(getDeviceInfo()) }

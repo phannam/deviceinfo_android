@@ -35,6 +35,22 @@ class InfoListItemTest {
     }
 
     @Test
+    fun from_selectorFollowsHeroOnlyWhenItHasOptions() {
+        val hero = HeroUiModel(title = UiText.Dynamic("Camera"))
+        val selector = SelectorUiModel(options = listOf(SelectorOptionUiModel(UiText.Dynamic("12.2 MP"))), selected = 0)
+        val sections = listOf(InfoSection(rows = listOf(row)))
+
+        assertEquals(
+            listOf(InfoListItem.Hero(hero), InfoListItem.Selector(selector), InfoListItem.Row(0, row, RowPosition.SINGLE)),
+            InfoListItem.from(InfoListUiState(sections = sections, hero = hero, selector = selector)),
+        )
+        assertEquals(
+            listOf(InfoListItem.Row(0, row, RowPosition.SINGLE)),
+            InfoListItem.from(InfoListUiState(sections = sections, selector = SelectorUiModel(emptyList(), 0))),
+        )
+    }
+
+    @Test
     fun from_headerRowsAndFeaturesShareOneCard() {
         val hero = HeroUiModel(badge = "34", badgeLabel = UiText.Dynamic("API"), title = UiText.Dynamic("Android 14"))
         val state = InfoListUiState(
