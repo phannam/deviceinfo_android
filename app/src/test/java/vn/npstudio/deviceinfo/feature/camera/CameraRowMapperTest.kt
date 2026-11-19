@@ -118,7 +118,7 @@ class CameraRowMapperTest {
         assertEquals(UiText.res(R.string.common_none), sections.row(R.string.label_camera_physical_ids).value)
         assertEquals(UiText.Dynamic("[15, 30], [30, 30]"), sections.row(R.string.label_camera_fps_ranges).value)
 
-        val features = sections.single { it.title == R.string.section_camera_capabilities }.features
+        val features = sections.single { it.title == UiText.res(R.string.section_camera_capabilities) }.features
         assertEquals(CameraCapability.entries.size, features.size)
         assertEquals(
             sampleCameraInfo.capabilities.map { UiText.Dynamic(it.label) }.toSet(),

@@ -15,6 +15,7 @@ import vn.npstudio.deviceinfo.feature.battery.BatteryRowMapper
 import vn.npstudio.deviceinfo.feature.cpu.CpuRowMapper
 import vn.npstudio.deviceinfo.feature.device.DeviceRowMapper
 import vn.npstudio.deviceinfo.feature.camera.CameraRowMapper
+import vn.npstudio.deviceinfo.feature.temperature.TemperatureRowMapper
 import vn.npstudio.deviceinfo.feature.display.DisplayRowMapper
 import vn.npstudio.deviceinfo.feature.storage.RamRowMapper
 import vn.npstudio.deviceinfo.feature.screentest.ScreenTestRowMapper
@@ -24,6 +25,7 @@ import vn.npstudio.deviceinfo.testing.FakeBatteryRepository
 import vn.npstudio.deviceinfo.testing.FakeCpuRepository
 import vn.npstudio.deviceinfo.testing.FakeDeviceInfoRepository
 import vn.npstudio.deviceinfo.testing.FakeCameraRepository
+import vn.npstudio.deviceinfo.testing.FakeThermalRepository
 import vn.npstudio.deviceinfo.testing.FakeDisplayRepository
 import vn.npstudio.deviceinfo.testing.FakeMemoryRepository
 import vn.npstudio.deviceinfo.testing.FakeNetworkRepository
@@ -38,6 +40,7 @@ import vn.npstudio.deviceinfo.testing.sampleBatteryInfo
 import vn.npstudio.deviceinfo.testing.sampleCpuInfo
 import vn.npstudio.deviceinfo.testing.sampleDeviceInfo
 import vn.npstudio.deviceinfo.testing.sampleCameras
+import vn.npstudio.deviceinfo.testing.sampleThermalInfo
 import vn.npstudio.deviceinfo.testing.sampleDisplayInfo
 import vn.npstudio.deviceinfo.testing.sampleFrequencies
 import vn.npstudio.deviceinfo.testing.sampleMemoryInfo
@@ -64,6 +67,7 @@ class MainViewModelTest {
             FakeBatteryRepository(),
             FakeDisplayRepository(),
             FakeCameraRepository(),
+            FakeThermalRepository(),
             FakeMemoryRepository(),
             FakeNetworkRepository(),
             FakeStorageRepository(),
@@ -163,6 +167,7 @@ class MainViewModelTest {
                     ReportSection(MainTab.BATTERY.titleRes, BatteryRowMapper.map(sampleBatteryInfo, TemperatureUnit.CELSIUS)),
                     ReportSection(MainTab.DISPLAY.titleRes, DisplayRowMapper.map(sampleDisplayInfo, sampleWindowSnapshot)),
                     ReportSection(MainTab.CAMERA.titleRes, CameraRowMapper.map(sampleCameras)),
+                    ReportSection(MainTab.TEMPERATURE.titleRes, TemperatureRowMapper.map(sampleThermalInfo, TemperatureUnit.CELSIUS)),
                     ReportSection(MainTab.SCREEN_TEST.titleRes, ScreenTestRowMapper.map(null)),
                 ),
             )

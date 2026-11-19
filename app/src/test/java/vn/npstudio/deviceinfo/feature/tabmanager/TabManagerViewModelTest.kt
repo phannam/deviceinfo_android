@@ -49,6 +49,7 @@ class TabManagerViewModelTest {
                     TabId.BATTERY,
                     TabId.DISPLAY,
                     TabId.CAMERA,
+                    TabId.TEMPERATURE,
                     TabId.SCREEN_TEST,
                 ),
                 awaitItem().items.map { it.id },

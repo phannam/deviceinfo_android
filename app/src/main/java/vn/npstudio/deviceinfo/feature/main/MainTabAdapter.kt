@@ -13,6 +13,7 @@ import vn.npstudio.deviceinfo.feature.network.NetworkFragment
 import vn.npstudio.deviceinfo.feature.screentest.ScreenTestFragment
 import vn.npstudio.deviceinfo.feature.storage.StorageFragment
 import vn.npstudio.deviceinfo.feature.system.SystemFragment
+import vn.npstudio.deviceinfo.feature.temperature.TemperatureFragment
 
 /** Item ids are [MainTab.ordinal], never positions, so fragments of tabs that stay are kept when the list changes. */
 class MainTabAdapter(activity: FragmentActivity) : FragmentStateAdapter(activity) {
@@ -43,6 +44,7 @@ class MainTabAdapter(activity: FragmentActivity) : FragmentStateAdapter(activity
         MainTab.BATTERY -> BatteryFragment()
         MainTab.DISPLAY -> DisplayFragment()
         MainTab.CAMERA -> CameraFragment()
+        MainTab.TEMPERATURE -> TemperatureFragment()
         MainTab.SCREEN_TEST -> ScreenTestFragment()
     }
 }

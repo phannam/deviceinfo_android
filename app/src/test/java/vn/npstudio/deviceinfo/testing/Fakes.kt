@@ -59,11 +59,14 @@ import vn.npstudio.deviceinfo.domain.model.SocSpec
 import vn.npstudio.deviceinfo.domain.model.SystemInfo
 import vn.npstudio.deviceinfo.domain.model.SystemSecurity
 import vn.npstudio.deviceinfo.domain.model.TelephonyInfo
+import vn.npstudio.deviceinfo.domain.model.ThermalInfo
 import vn.npstudio.deviceinfo.domain.model.ThermalStatus
+import vn.npstudio.deviceinfo.domain.model.ThermalZone
 import vn.npstudio.deviceinfo.domain.model.VendorDetails
 import vn.npstudio.deviceinfo.domain.model.WindowSnapshot
 import vn.npstudio.deviceinfo.domain.repository.BatteryRepository
 import vn.npstudio.deviceinfo.domain.repository.CameraRepository
+import vn.npstudio.deviceinfo.domain.repository.ThermalRepository
 import vn.npstudio.deviceinfo.domain.repository.CpuRepository
 import vn.npstudio.deviceinfo.domain.repository.DeviceInfoRepository
 import vn.npstudio.deviceinfo.domain.repository.DisplayRepository
@@ -468,6 +471,24 @@ val sampleMemoryInfo = MemoryInfo(
     lowMemoryThresholdBytes = 226_000_000L,
     lowMemory = false,
 )
+
+val sampleThermalInfo = ThermalInfo(
+    zones = listOf(
+        ThermalZone(0, "cpu-0-0", 41.5),
+        ThermalZone(1, "gpuss-0", 38.0),
+        ThermalZone(2, "battery", 33.3),
+        ThermalZone(3, "pm8998_tz", 35.4),
+        ThermalZone(4, "quiet_therm", 30.0),
+        ThermalZone(5, "tsens_tz_sensor7", 36.1),
+    ),
+    status = ThermalStatus.NONE,
+    headroom = 0.42f,
+    batteryCelsius = 33.3,
+)
+
+class FakeThermalRepository(val info: Flow<ThermalInfo> = flowOf(sampleThermalInfo)) : ThermalRepository {
+    override fun observe(): Flow<ThermalInfo> = info
+}
 
 class FakeMemoryRepository(val ram: Flow<MemoryInfo> = flowOf(sampleMemoryInfo)) : MemoryRepository {
     override fun observeRam(): Flow<MemoryInfo> = ram

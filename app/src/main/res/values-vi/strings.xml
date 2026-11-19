@@ -8,6 +8,7 @@
     <string name="tab_battery">Pin</string>
     <string name="tab_display">Màn hình</string>
     <string name="tab_camera">Camera</string>
+    <string name="tab_temperature">Nhiệt độ</string>
     <string name="tab_screen_test">Kiểm tra màn hình</string>
 
     <!-- Actions and share report -->
@@ -468,6 +469,28 @@
     <string name="value_zoom">%1$.1f×</string>
     <string name="value_focus_cm">%1$.1f cm (%2$.2f D)</string>
     <string name="value_focus_m">%1$.2f m (%2$.2f D)</string>
+    <string name="section_thermal_overview">Tổng quan</string>
+    <string name="section_thermal_cpu">CPU</string>
+    <string name="section_thermal_gpu">GPU</string>
+    <string name="section_thermal_battery">Pin &amp; sạc</string>
+    <string name="section_thermal_pmic">Quản lý nguồn (PMIC)</string>
+    <string name="section_thermal_board">Bo mạch &amp; vỏ máy</string>
+    <string name="section_thermal_other">Chipset &amp; cảm biến khác</string>
+    <string name="hero_thermal_status">Trạng thái nhiệt: %1$s</string>
+    <string name="hero_temperature_max">Cao nhất</string>
+    <string name="hero_temperature_battery">Pin</string>
+    <string name="hero_temperature_min">Thấp nhất %1$s (%2$s)</string>
+    <string name="hero_temperature_avg">TB %1$s</string>
+    <string name="hero_temperature_zones">%1$d vùng</string>
+    <string name="temperature_zones_hidden_title">Không đọc được vùng nhiệt</string>
+    <string name="temperature_zones_hidden_hint">Thiết bị này không cho ứng dụng đọc cảm biến nhiệt.</string>
+    <string name="temperature_zones_hidden_value">Không đọc được</string>
+    <string name="temperature_zone_numbered">%1$s (vùng %2$d)</string>
+    <string name="label_temperature_battery">Nhiệt độ pin</string>
+    <string name="label_temperature_zones">Vùng nhiệt</string>
+    <string name="label_temperature_hottest">Nóng nhất</string>
+    <string name="label_temperature_coolest">Mát nhất</string>
+    <string name="label_temperature_average">Trung bình</string>
     <string name="value_hdr_none">Không hỗ trợ</string>
 
     <!-- Memory & Storage -->

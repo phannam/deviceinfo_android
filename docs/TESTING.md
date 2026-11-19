@@ -86,6 +86,14 @@
   - `data/repository/CameraRepositoryImplTest`: back, front, external, unknown
     order with stable ties. `data/source/CameraNamesTest`: mode names,
     unknown codes, facing and hardware level codes.
+  - `feature/temperature/TemperatureRowMapperTest`: zone categories from
+    kernel names, hero (hottest, coolest, average, °F badge), battery fallback
+    when zones are hidden, section order, overview rows, numbered duplicate
+    names, report rows. `TemperatureViewModelTest`: zones and the unit setting.
+  - `data/source/ThermalZoneParserTest`: milli/tenth/whole degree scaling,
+    disconnected and implausible readings, zone directory names.
+    `data/repository/ThermalRepositoryImplTest`: 2 s polling, unchanged
+    readings skipped.
   - `feature/device/DeviceViewModelTest`: `INITIAL` then loaded sections
     (Turbine); reload on resume only when the phone permission changed.
   - `feature/main/ShareReportRendererTest`: header and section layout with a
@@ -93,7 +101,7 @@
   - `feature/main/MainViewModelTest`: selected tab restored from
     `SavedStateHandle`; `visibleTabs` follows the tab settings; the selected
     tab is kept if visible, otherwise the first visible tab; the report
-    ignores the tab settings; share effect contains Device, System, CPU, Network, Storage, Battery, Display, Camera, and Screen Test (Not tested) sections; the Battery section uses the selected temperature unit.
+    ignores the tab settings; share effect contains Device, System, CPU, Network, Storage, Battery, Display, Camera, Temperature, and Screen Test (Not tested) sections; the Battery section uses the selected temperature unit.
   - Shared helpers in `testing/`: `MainDispatcherRule`
     (`StandardTestDispatcher`), sample models, fake repositories and data sources, and
     `byLabel()` for row lookups (`rows[UiText.res(R.string.label_x)]`).
@@ -192,7 +200,8 @@ Run these on a device after UI, tab, or share changes:
   shared text contains the header and all six sections.
 - Compare values with references: `adb shell dumpsys display` (Display),
   `adb shell dumpsys battery` (Battery), Settings > Storage and About phone
-  (Memory). Total RAM is lower than the marketing size.
+  (Memory), `adb shell 'for z in /sys/class/thermal/thermal_zone*; do cat $z/type $z/temp; done'`
+  (Temperature). Total RAM is lower than the marketing size.
 - Screen Test: every pattern covers the whole panel including the status
   bar, navigation bar, and cutout areas; the hint hides after 2 s; Back exits
   at any pattern without a result; after Save the tab and the share report

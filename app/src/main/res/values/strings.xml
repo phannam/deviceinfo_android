@@ -10,6 +10,7 @@
     <string name="tab_battery">Battery</string>
     <string name="tab_display">Display</string>
     <string name="tab_camera">Camera</string>
+    <string name="tab_temperature">Temperature</string>
     <string name="tab_screen_test">Screen Test</string>
 
     <!-- Actions and share report -->
@@ -504,6 +505,28 @@
     <string name="value_zoom">%1$.1f×</string>
     <string name="value_focus_cm">%1$.1f cm (%2$.2f D)</string>
     <string name="value_focus_m">%1$.2f m (%2$.2f D)</string>
+    <string name="section_thermal_overview">Overview</string>
+    <string name="section_thermal_cpu">CPU</string>
+    <string name="section_thermal_gpu">GPU</string>
+    <string name="section_thermal_battery">Battery &amp; charging</string>
+    <string name="section_thermal_pmic">Power management (PMIC)</string>
+    <string name="section_thermal_board">Board &amp; skin</string>
+    <string name="section_thermal_other">Chipset &amp; other sensors</string>
+    <string name="hero_thermal_status">Thermal status: %1$s</string>
+    <string name="hero_temperature_max">Max</string>
+    <string name="hero_temperature_battery">Battery</string>
+    <string name="hero_temperature_min">Min %1$s (%2$s)</string>
+    <string name="hero_temperature_avg">Avg %1$s</string>
+    <string name="hero_temperature_zones">%1$d zones</string>
+    <string name="temperature_zones_hidden_title">Thermal zones unavailable</string>
+    <string name="temperature_zones_hidden_hint">This device does not let apps read its thermal sensors.</string>
+    <string name="temperature_zones_hidden_value">Not readable</string>
+    <string name="temperature_zone_numbered">%1$s (zone %2$d)</string>
+    <string name="label_temperature_battery">Battery temperature</string>
+    <string name="label_temperature_zones">Thermal zones</string>
+    <string name="label_temperature_hottest">Hottest</string>
+    <string name="label_temperature_coolest">Coolest</string>
+    <string name="label_temperature_average">Average</string>
     <string name="value_hdr_none">Not supported</string>
 
     <!-- Memory & Storage -->

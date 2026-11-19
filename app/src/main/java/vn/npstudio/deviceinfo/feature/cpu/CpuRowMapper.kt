@@ -170,7 +170,7 @@ object CpuRowMapper {
         )
     }
 
-    private fun thermalStatus(status: ThermalStatus?): UiText = when (status) {
+    fun thermalStatus(status: ThermalStatus?): UiText = when (status) {
         null -> ValueFormatter.unavailable
         ThermalStatus.NONE -> UiText.res(R.string.value_thermal_none)
         ThermalStatus.LIGHT -> UiText.res(R.string.value_thermal_light)

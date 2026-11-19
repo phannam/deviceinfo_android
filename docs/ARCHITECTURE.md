@@ -79,13 +79,24 @@ Compose is not part of the target architecture.
   Capabilities checklist. Data: `CameraManager.getCameraCharacteristics`, read
   once per subscription; no CAMERA permission, so keys gated behind it read as
   unavailable. The selected camera index lives in `SavedStateHandle`.
+- Temperature tab: hero (hottest zone with its rounded value as the badge,
+  coolest and average, thermal status, zone count), then Overview (thermal
+  status and headroom from `PowerManager`, battery temperature from the sticky
+  battery broadcast, zone count, hottest, coolest, average) and one card per
+  zone group (CPU, GPU, Battery & charging, PMIC, Board & skin, Chipset &
+  other; grouped by kernel name in `TemperatureRowMapper.category`). Data:
+  `/sys/class/thermal/thermal_zoneN/{type,temp}` polled every 2 s while the
+  tab is visible; `ThermalZoneParser` scales milli/tenth/whole degrees and
+  drops 0 and implausible readings. Many Android 10+ devices hide these files
+  from apps, so the hero falls back to the battery temperature. Values follow
+  the configured temperature unit.
 - Memory tab: `ActivityManager.MemoryInfo` polled every 2 s while visible;
   internal storage from `StorageStatsManager` (default volume) on each
   resume.
 - Screen Test tab: starts `ScreenTestActivity` (immersive, full brightness,
   cutout area covered) that draws 9 patterns with `ScreenTestPatternView`;
   the answers are kept in memory by `ScreenTestResultRepository`.
-- Shares a plain-text report (Device + System + CPU + Network + Storage + Battery + Display + Camera + Screen Test sections) through
+- Shares a plain-text report (Device + System + CPU + Network + Storage + Battery + Display + Camera + Temperature + Screen Test sections) through
   the system share sheet.
 
 **Pattern: strict MVVM with Hilt**
@@ -124,6 +135,11 @@ DisplayFragment  doOnLayout -> WindowSnapshotReader (androidx.window, root inset
   -> DisplayViewModel.onWindowMeasured(snapshot)
        SharedFlow(replay 1).map { DisplayRowMapper.sections/hero(getDisplayInfo(), it) }
   -> DisplayRepository -> DisplayDataSource (DisplayManager, displayMetrics)
+
+TemperatureFragment (RESUMED)
+  -> TemperatureViewModel  combine(observe(), temperatureUnit) { TemperatureRowMapper.sections/hero }
+  -> ThermalRepository   observe() (2 s ticker, distinctUntilChanged, flowOn IO)
+  -> ThermalDataSource (sysfs thermal zones, sticky battery broadcast) + CpuInfoDataSource (thermal status, headroom)
 
 CameraFragment  selector card click -> CameraViewModel.selectCamera(index)
   -> CameraViewModel   combine(flow { getCameras() }, savedStateHandle.getStateFlow)
