@@ -12,7 +12,6 @@ import vn.npstudio.deviceinfo.data.repository.DeviceInfoRepositoryImpl
 import vn.npstudio.deviceinfo.data.repository.DisplayRepositoryImpl
 import vn.npstudio.deviceinfo.data.repository.MemoryRepositoryImpl
 import vn.npstudio.deviceinfo.data.repository.StorageRepositoryImpl
-import vn.npstudio.deviceinfo.data.repository.StorageScanRepositoryImpl
 import vn.npstudio.deviceinfo.data.repository.NetworkRepositoryImpl
 import vn.npstudio.deviceinfo.data.repository.ScreenTestResultRepositoryImpl
 import vn.npstudio.deviceinfo.data.repository.SystemInfoRepositoryImpl
@@ -24,7 +23,6 @@ import vn.npstudio.deviceinfo.domain.repository.DeviceInfoRepository
 import vn.npstudio.deviceinfo.domain.repository.DisplayRepository
 import vn.npstudio.deviceinfo.domain.repository.MemoryRepository
 import vn.npstudio.deviceinfo.domain.repository.StorageRepository
-import vn.npstudio.deviceinfo.domain.repository.StorageScanRepository
 import vn.npstudio.deviceinfo.domain.repository.NetworkRepository
 import vn.npstudio.deviceinfo.domain.repository.ScreenTestResultRepository
 import vn.npstudio.deviceinfo.domain.repository.SystemInfoRepository
@@ -57,8 +55,6 @@ abstract class RepositoryModule {
     @Binds
     abstract fun bindStorageRepository(impl: StorageRepositoryImpl): StorageRepository
 
-    @Binds
-    abstract fun bindStorageScanRepository(impl: StorageScanRepositoryImpl): StorageScanRepository
 
     @Binds
     abstract fun bindScreenTestResultRepository(impl: ScreenTestResultRepositoryImpl): ScreenTestResultRepository

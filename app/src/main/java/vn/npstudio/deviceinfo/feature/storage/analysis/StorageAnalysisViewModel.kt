@@ -22,6 +22,8 @@ data class FindingSummary(val count: Int, val bytes: Long)
 
 data class StorageAnalysisUiState(
     val scanning: Boolean = true,
+    /** All-files mode: one permission, no SAF folders. */
+    val allFilesAccess: Boolean = false,
     val mediaAccess: MediaAccess = MediaAccess.NONE,
     val trees: List<String> = emptyList(),
     val volumeBytes: Long = 0,
@@ -53,7 +55,8 @@ class StorageAnalysisViewModel @Inject constructor(
 
     init {
         viewModelScope.launch { volumeBytes.value = volumes.getVolumes().firstOrNull { it.primary }?.totalBytes ?: 0L }
-        if (repository.lastScan.value == null) rescan() else findDuplicates()
+        // Always rescan on open: files may have been changed by other apps since the last scan.
+        rescan()
     }
 
     /** Called on resume: rescans when the user changed media permissions in system settings. */
@@ -98,6 +101,7 @@ class StorageAnalysisViewModel @Inject constructor(
 
     private fun state(header: Header, scan: StorageScan?, duplicates: List<DuplicateGroup>?) = StorageAnalysisUiState(
         scanning = header.scanning || scan == null,
+        allFilesAccess = repository.usesAllFilesAccess,
         mediaAccess = header.access,
         trees = header.trees,
         volumeBytes = header.volumeBytes,

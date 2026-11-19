@@ -21,6 +21,7 @@
     <dimen name="rowActionIconSize">18dp</dimen>
     <dimen name="rowMinHeight">48dp</dimen>
     <dimen name="heroBadgeSize">72dp</dimen>
+    <dimen name="chartHeight">168dp</dimen>
     <dimen name="heroBadgeIconSize">36dp</dimen>
     <dimen name="heroCornerRadius">24dp</dimen>
     <dimen name="storageBarHeight">12dp</dimen>

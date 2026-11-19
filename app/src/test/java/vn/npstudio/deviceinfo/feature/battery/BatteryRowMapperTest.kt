@@ -22,7 +22,9 @@ class BatteryRowMapperTest {
         assertEquals(UiText.res(R.string.value_percent_int, 80), rows[UiText.res(R.string.label_battery_level)])
         assertEquals(UiText.res(R.string.value_temperature_celsius, 31.2), rows[UiText.res(R.string.label_battery_temperature)])
         assertEquals(UiText.res(R.string.value_voltage, 4.215), rows[UiText.res(R.string.label_battery_voltage)])
-        assertEquals(UiText.res(R.string.value_milliamps, -450), rows[UiText.res(R.string.label_battery_current_now)])
+        assertEquals(UiText.res(R.string.value_milliamps, 450), rows[UiText.res(R.string.label_battery_current_now)])
+        assertEquals(UiText.res(R.string.value_milliamp_hours, 3_300), rows[UiText.res(R.string.label_battery_design_capacity)])
+        assertEquals(UiText.res(R.string.value_percent_int, 100), rows[UiText.res(R.string.label_battery_capacity_health)])
         assertEquals(UiText.res(R.string.value_milliamp_hours, 2_640), rows[UiText.res(R.string.label_battery_charge_counter)])
         assertEquals(UiText.res(R.string.value_milliamp_hours, 3_300), rows[UiText.res(R.string.label_battery_estimated_capacity)])
         assertEquals(UiText.res(R.string.value_duration_hm, 1L, 25L), rows[UiText.res(R.string.label_battery_time_to_full)])
@@ -85,6 +87,42 @@ class BatteryRowMapperTest {
         val rows = BatteryRowMapper.map(discharging, TemperatureUnit.CELSIUS).byLabel()
 
         assertEquals(ValueFormatter.unavailable, rows[UiText.res(R.string.label_battery_time_to_full)])
+    }
+
+    @Test
+    fun powerWatts_multipliesVoltageAndSignedCurrent() {
+        assertEquals(1.89675, BatteryRowMapper.powerWatts(sampleBatteryInfo)!!, 1e-9)
+        assertEquals(-1.89675, BatteryRowMapper.powerWatts(sampleBatteryInfo.copy(currentNowMicroamps = -450_000))!!, 1e-9)
+        assertNull(BatteryRowMapper.powerWatts(sampleBatteryInfo.copy(voltageMillivolts = null)))
+    }
+
+    @Test
+    fun capacityHealth_rejectsImplausibleEstimates() {
+        assertEquals(100, BatteryRowMapper.capacityHealthPercent(sampleBatteryInfo))
+        assertEquals(80, BatteryRowMapper.capacityHealthPercent(sampleBatteryInfo.copy(designCapacityMah = 4_125)))
+        assertNull(BatteryRowMapper.capacityHealthPercent(sampleBatteryInfo.copy(designCapacityMah = 1_000)))
+        assertNull(BatteryRowMapper.capacityHealthPercent(sampleBatteryInfo.copy(designCapacityMah = null)))
+    }
+
+    @Test
+    fun hero_showsLevelStatusAndLiveReadings() {
+        val hero = BatteryRowMapper.hero(sampleBatteryInfo, TemperatureUnit.CELSIUS)
+
+        assertEquals("80%", hero.badge)
+        assertNull(hero.badgeIcon)
+        assertEquals(UiText.res(R.string.value_battery_status_charging), hero.title)
+        val subtitle = hero.subtitle as UiText.Joined
+        assertEquals(
+            UiText.res(R.string.hero_battery_current, UiText.res(R.string.value_milliamps, 450)),
+            subtitle.parts.first(),
+        )
+        val detail = (hero.detail as UiText.Joined).parts
+        assertEquals(UiText.res(R.string.hero_battery_full_in, UiText.res(R.string.value_duration_hm, 1L, 25L)), detail[0])
+        assertEquals(UiText.res(R.string.value_power_source_ac), detail[1])
+
+        val unknown = BatteryRowMapper.hero(sampleBatteryInfo.copy(levelPercent = null), TemperatureUnit.CELSIUS)
+        assertNull(unknown.badge)
+        assertEquals(R.drawable.ic_battery_std, unknown.badgeIcon)
     }
 
     @Test

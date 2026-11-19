@@ -1,5 +1,6 @@
 package vn.npstudio.deviceinfo.testing
 
+import vn.npstudio.deviceinfo.data.source.AllFilesDataSource
 import vn.npstudio.deviceinfo.data.source.FileDeleteDataSource
 import vn.npstudio.deviceinfo.domain.model.DeleteResult
 import vn.npstudio.deviceinfo.domain.model.DeleteTarget
@@ -10,6 +11,7 @@ import kotlinx.coroutines.flow.flowOf
 import vn.npstudio.deviceinfo.data.source.AppConfigLocalDataSource
 import vn.npstudio.deviceinfo.data.source.BatteryBroadcast
 import vn.npstudio.deviceinfo.data.source.BatteryDataSource
+import vn.npstudio.deviceinfo.data.source.BatteryExtras
 import vn.npstudio.deviceinfo.data.source.BatteryProperties
 import vn.npstudio.deviceinfo.data.source.CpuInfoDataSource
 import vn.npstudio.deviceinfo.data.source.GlStrings
@@ -305,7 +307,8 @@ val sampleBatteryInfo = BatteryInfo(
     technology = "Li-ion",
     present = true,
     cycleCount = null,
-    currentNowMicroamps = -450_000,
+    designCapacityMah = 3_300,
+    currentNowMicroamps = 450_000,
     currentAverageMicroamps = null,
     chargeCounterMicroampHours = 2_640_000,
     chargeTimeRemainingMillis = 5_100_000L,
@@ -332,15 +335,18 @@ val sampleBatteryBroadcast = BatteryBroadcast(
 )
 
 val sampleBatteryProperties = BatteryProperties(
-    currentNow = -450_000,
+    currentNow = 450_000,
     currentAverage = Int.MIN_VALUE,
     chargeCounter = 2_640_000,
     chargeTimeRemainingMillis = 5_100_000L,
     powerSaveMode = false,
 )
 
+val sampleBatteryExtras = BatteryExtras(designCapacityMah = 3_300.0, cycleCount = -1)
+
 class FakeBatteryDataSource(
     var properties: BatteryProperties = sampleBatteryProperties,
+    var extras: BatteryExtras = sampleBatteryExtras,
 ) : BatteryDataSource {
     val broadcasts = MutableSharedFlow<BatteryBroadcast>(replay = 1)
     var propertyReads = 0
@@ -352,6 +358,8 @@ class FakeBatteryDataSource(
         propertyReads++
         return properties
     }
+
+    override fun readExtras(): BatteryExtras = extras
 }
 
 val sampleMemoryInfo = MemoryInfo(
@@ -459,6 +467,21 @@ class FakeFileContentDataSource(var hashes: Map<String, String> = emptyMap()) : 
 
     override fun readApk(file: ScannedFile): ApkDetails =
         ApkDetails(file, file.name, null, null, null, ApkStatusResolver.resolve(null, null))
+}
+
+class FakeAllFilesDataSource(
+    var access: Boolean = true,
+    var walk: TreeWalk = TreeWalk(emptyList(), emptyList()),
+    var fail: Set<String> = emptySet(),
+) : AllFilesDataSource {
+    override fun hasAccess(): Boolean = access
+
+    override fun walk(): TreeWalk = walk
+
+    override fun delete(targets: List<DeleteTarget>): DeleteResult {
+        val (failed, deleted) = targets.map { it.uri }.partition { it in fail }
+        return DeleteResult(deleted.toSet(), failed.toSet())
+    }
 }
 
 class FakeFileDeleteDataSource(var fail: Set<String> = emptySet()) : FileDeleteDataSource {

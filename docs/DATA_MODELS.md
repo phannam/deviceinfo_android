@@ -21,15 +21,17 @@ No network models exist. The only persisted data is the app configuration
 | `GpuInfo` | `domain/model/CpuInfo.kt` | `renderer`, `vendor`, `glVersion`, `glEsVersion`, `glExtensions`, `vulkanVersion` (`1.1.0`), `chip`, `maxFreqKhz`; all optional |
 | `CpuCoreFrequency` | `domain/model/CpuInfo.kt` | `coreId`, `currentKhz: Long?` (null = offline or unreadable) |
 | `ThermalStatus` | `domain/model/ThermalStatus.kt` | Enum mirroring `PowerManager.THERMAL_STATUS_*` |
-| `BatteryInfo` | `domain/model/BatteryInfo.kt` | `levelPercent`, `status: BatteryStatus`, `powerSource: PowerSource?`, `health: BatteryHealth`, `temperatureTenthsCelsius`, `voltageMillivolts`, `technology`, `present`, `cycleCount` (API 34+), `currentNowMicroamps`/`currentAverageMicroamps` (signed µA), `chargeCounterMicroampHours`, `chargeTimeRemainingMillis`, `powerSaveMode`; all nullable except enums |
+| `BatteryInfo` | `domain/model/BatteryInfo.kt` | `levelPercent`, `status: BatteryStatus`, `powerSource: PowerSource?`, `health: BatteryHealth`, `temperatureTenthsCelsius`, `voltageMillivolts`, `technology`, `present`, `cycleCount` (API 34+, else sysfs), `designCapacityMah` (`PowerProfile`), `currentNowMicroamps`/`currentAverageMicroamps` (µA, positive while charging), `chargeCounterMicroampHours`, `chargeTimeRemainingMillis`, `powerSaveMode`; all nullable except enums |
 | `MemoryInfo` | `domain/model/MemoryInfo.kt` | `totalBytes`, `availableBytes`, `lowMemoryThresholdBytes: Long?`, `lowMemory: Boolean?` from `ActivityManager.MemoryInfo` |
-| `BatteryBroadcast`, `BatteryProperties` | `data/source/BatteryDataSource.kt` | Raw intent extras and `BatteryManager` values (`-1` / `Int.MIN_VALUE` = missing); normalized by `BatteryParser` |
+| `BatteryBroadcast`, `BatteryProperties`, `BatteryExtras` | `data/source/BatteryDataSource.kt` | Raw intent extras, `BatteryManager` values and read-once design capacity / sysfs cycle count (`-1` / `Int.MIN_VALUE` = missing); normalized by `BatteryParser` |
+| `BatterySample`, `BatteryChartMode` | `feature/battery/BatteryHistory.kt` | Chart reading (`powerWatts?`, `currentMilliamps?`); `POWER` / `CURRENT` toggle |
 | `PollingIntervals` | `data/PollingIntervals.kt` | `cpuFrequencyMillis` (1000), `batteryPropertiesMillis` (2000), `memoryMillis` (2000), `uptimeMillis` (1000) |
 | `InfoRowUiModel` | `ui/list/InfoRowUiModel.kt` | `label: UiText` (secondary constructor takes `@StringRes Int`), `value: UiText`, `progress: Int?` (0-100), `action: RowAction?` (`ShowList(title, entries)` or `RequestPermission(permission)`) |
 | `InfoSection` | `ui/list/InfoSection.kt` | `title: UiText?`, `@DrawableRes icon`, `rows`, `features: List<FeatureUiModel>`, `inReport` (false = left out of the share report) |
 | `HeroUiModel` | `ui/list/HeroUiModel.kt` | `badge`/`badgeLabel` or `badgeIcon`, `title`, `subtitle?`, `detail?` |
-| `InfoListUiState` | `ui/list/InfoListUiState.kt` | `loadingMode: LoadingMode`, `sections: List<InfoSection>`, `hero: HeroUiModel?`; `rows` flattens all section rows |
-| `InfoListItem` | `ui/list/InfoListItem.kt` | `Hero`, `Header`, `Row`, `Features` adapter items with stable `key` and `RowPosition` |
+| `InfoListUiState` | `ui/list/InfoListUiState.kt` | `loadingMode: LoadingMode`, `sections: List<InfoSection>`, `hero: HeroUiModel?`, `chart: ChartUiModel?`; `rows` flattens all section rows |
+| `ChartUiModel` | `ui/list/ChartUiModel.kt` | `value`, `caption?`, `modes`/`selectedMode`, `points: List<Float?>` (oldest first, null = gap), `capacity`, `axisMin`/`axisMax` + labels, `timeLabels` |
+| `InfoListItem` | `ui/list/InfoListItem.kt` | `Hero`, `Chart`, `Header`, `Row`, `Features` adapter items with stable `key` and `RowPosition` |
 | `ScreenTestResult` | `domain/model/ScreenTestResult.kt` | `defects: Set<ScreenDefect>` (`DEAD_OR_STUCK_PIXELS`, `LINES_OR_BANDING`, `BURN_IN_OR_DISCOLORATION`); null in the repository means not tested |
 | `ScreenTestUiState` | `feature/screentest/ScreenTestUiState.kt` | `pattern`, `hintVisible`, `askingResult`, `defects`; `position`/`total` for the hint |
 | `MainTab` | `feature/main/MainTab.kt` | Enum `DEVICE`, `SYSTEM`, `CPU`, `NETWORK`, `STORAGE`, `BATTERY`, `DISPLAY`, `SCREEN_TEST` with `@StringRes titleRes` and `id: TabId`; `MainTab.of(TabId)` |

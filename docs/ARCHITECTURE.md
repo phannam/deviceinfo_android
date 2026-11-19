@@ -27,6 +27,11 @@ Compose is not part of the target architecture.
   minus the `/data` `StatFs` size. Removable volumes come from `getExternalFilesDirs`. The UFS/eMMC chip is a
   best-effort `/sys/block` probe. Re-read on resume. Clean / Analyze open system storage settings until their
   screens land. No storage permission is needed.
+- Storage scan mode is chosen by `BuildConfig.ALL_FILES_ACCESS` in `di/StorageScanModule`:
+  - `true`: `AllFilesScanRepositoryImpl` + `AllFilesDataSource` walk the whole primary storage with `java.io.File`
+    (`MANAGE_EXTERNAL_STORAGE` on 11+, READ/WRITE_EXTERNAL_STORAGE on 10 and lower; `Android/data|obb` skipped),
+    delete with `File.delete()` and notify MediaScanner. Files are `FileSource.FILE_SYSTEM` with `file://` URIs.
+  - `false`: the MediaStore + SAF scanner below. Remove `MANAGE_EXTERNAL_STORAGE` from the manifest with it.
 - Storage scan (`StorageScanRepository`, singleton, shared by Analyze/Clean): MediaStore `Files` (needs
   `READ_MEDIA_*` on 33+, `READ_EXTERNAL_STORAGE` on 32 and lower; Android 11+ lists only media) plus a recursive
   walk of folders granted with `ACTION_OPEN_DOCUMENT_TREE` (persisted grants are the list). No
@@ -49,9 +54,12 @@ Compose is not part of the target architecture.
   `/sys/devices/system/cpu`; a GPU section from an offscreen EGL context,
   the Vulkan feature version, and kgsl/gpusysfs; per-core current frequency
   polled every second while the tab is visible.
-- Battery tab: sticky `ACTION_BATTERY_CHANGED` extras (live receiver),
-  `BatteryManager` properties and `PowerManager.isPowerSaveMode` polled every
-  2 s while the tab is visible.
+- Battery tab: hero (level, status, current, power), a live Power/Current chart over the last 2 minutes
+  (60 samples, one per 2 s tick, kept in `BatteryViewModel` across tab switches), then Status, Electrical
+  and Capacity cards. Data: sticky `ACTION_BATTERY_CHANGED` extras (live receiver), `BatteryManager`
+  properties and `PowerManager.isPowerSaveMode` polled every 2 s while the tab is visible, plus design
+  capacity from the hidden `PowerProfile` (reflection) and a sysfs `cycle_count` fallback before API 34.
+  `BatteryParser` scales mA readings to µA and fixes the current sign from the status.
 - Display tab: physical resolution, refresh rate and supported rates, HDR
   types, wide color gamut (display mode / `Display`), density bucket, dpi,
   estimated size, font scale, plus app window size and cutout from a
@@ -77,13 +85,14 @@ CpuFragment
   -> CpuSysFsParser, SocCatalog, CpuPartNames, CpuRowMapper (all pure)
 
 BatteryFragment
-  -> BatteryViewModel   observe().map(rows)
-  -> BatteryRepository  combine(batteryChanges() callbackFlow receiver,
-                        2 s properties ticker) -> BatteryParser (pure)
+  -> BatteryViewModel   combine(observe(), 2 s tick) -> BatteryHistory,
+                        + temperature unit + chart mode -> hero, chart, sections
+  -> BatteryRepository  readExtras() once, then combine(batteryChanges() callbackFlow
+                        receiver, 2 s properties ticker) -> BatteryParser (pure)
                         -> distinctUntilChanged, flowOn IO
   -> BatteryDataSource  (ContextCompat.registerReceiver NOT_EXPORTED,
                         BatteryManager, PowerManager)
-  -> BatteryRowMapper (pure)
+  -> BatteryRowMapper, BatteryChartMapper (pure)
 
 ScreenTestFragment -> ScreenTestResultViewModel  result.map(rows)
 ScreenTestActivity -> ScreenTestViewModel  pattern index, 2 s hint timer,
@@ -127,8 +136,8 @@ MainActivity share menu
 
 - Presentation: `MainActivity` (toolbar, `TabLayout` + `ViewPager2` via
   `TabLayoutMediator`, share chooser), `InfoListFragment` base with
-  one fragment per tab, `InfoListAdapter` (`ListAdapter`, hero / header / row /
-  feature-chip view types), `ListEntriesBottomSheet` for long lists.
+  one fragment per tab, `InfoListAdapter` (`ListAdapter`, hero / chart / header / row /
+  feature-chip view types; the chart uses `LineChartView`), `ListEntriesBottomSheet` for long lists.
 - ViewModels: `MainViewModel` (visible tabs from `AppConfigRepository.tabs`,
   selected tab in `SavedStateHandle`, share effect through a `Channel`), `DeviceViewModel`, `DisplayViewModel`. No
   `Context`; user-visible text is `UiText`.
@@ -155,7 +164,7 @@ MainActivity share menu
 
 **State and navigation**
 
-- Each list tab exposes `StateFlow<InfoListUiState(loadingMode, sections, hero)>`.
+- Each list tab exposes `StateFlow<InfoListUiState(loadingMode, sections, hero, chart)>`.
   Values are re-read when a tab gets a new subscriber after more than 5 s
   without one (for example, returning from background), so uptime refreshes.
 - Single Activity. `FragmentStateAdapter` owns tab fragments; tab switches do

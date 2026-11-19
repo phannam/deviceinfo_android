@@ -20,6 +20,10 @@ android {
         versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // true: Storage analysis walks the whole shared storage with MANAGE_EXTERNAL_STORAGE ("All files access").
+        // false: falls back to MediaStore + user-picked SAF folders (Play-policy friendly, scans less).
+        buildConfigField("boolean", "ALL_FILES_ACCESS", "true")
     }
 
     buildTypes {

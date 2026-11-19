@@ -4,6 +4,10 @@
 
     <!-- Device tab (spec 003): network type, and IMEI/SIM/serial on Android 8-9. Asked on tap. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Used only when BuildConfig.ALL_FILES_ACCESS is true; remove it with the flag for a Play release. -->
+    <uses-permission
+        android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />

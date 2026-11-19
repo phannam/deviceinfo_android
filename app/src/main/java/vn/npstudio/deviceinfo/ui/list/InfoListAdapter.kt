@@ -14,9 +14,11 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewbinding.ViewBinding
 import com.google.android.material.R as MaterialR
+import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.chip.Chip
 import com.google.android.material.color.MaterialColors
 import vn.npstudio.deviceinfo.R
+import vn.npstudio.deviceinfo.databinding.ItemInfoChartBinding
 import vn.npstudio.deviceinfo.databinding.ItemInfoFeaturesBinding
 import vn.npstudio.deviceinfo.databinding.ItemInfoHeaderBinding
 import vn.npstudio.deviceinfo.databinding.ItemInfoHeroBinding
@@ -24,15 +26,18 @@ import vn.npstudio.deviceinfo.databinding.ItemInfoRowBinding
 
 /**
  * Info tab list: a hero card, then section cards drawn from rounded row backgrounds (spec 003 section 4.1).
- * [onAction] handles clickable rows; [onCopy] receives the label and value of a long-pressed row.
+ * [onAction] handles clickable rows; [onCopy] receives the label and value of a long-pressed row;
+ * [onChartMode] receives the chart toggle index the user picked.
  */
 class InfoListAdapter(
     private val onAction: (RowAction) -> Unit = {},
     private val onCopy: (label: String, value: String) -> Unit = { _, _ -> },
+    private val onChartMode: (Int) -> Unit = {},
 ) : ListAdapter<InfoListItem, InfoListAdapter.ItemViewHolder>(DiffCallback) {
 
     override fun getItemViewType(position: Int): Int = when (getItem(position)) {
         is InfoListItem.Hero -> TYPE_HERO
+        is InfoListItem.Chart -> TYPE_CHART
         is InfoListItem.Header -> TYPE_HEADER
         is InfoListItem.Row -> TYPE_ROW
         is InfoListItem.Features -> TYPE_FEATURES
@@ -42,6 +47,7 @@ class InfoListAdapter(
         val inflater = LayoutInflater.from(parent.context)
         return when (viewType) {
             TYPE_HERO -> HeroViewHolder(ItemInfoHeroBinding.inflate(inflater, parent, false))
+            TYPE_CHART -> ChartViewHolder(ItemInfoChartBinding.inflate(inflater, parent, false), onChartMode)
             TYPE_HEADER -> HeaderViewHolder(ItemInfoHeaderBinding.inflate(inflater, parent, false))
             TYPE_ROW -> RowViewHolder(ItemInfoRowBinding.inflate(inflater, parent, false), onAction, onCopy)
             else -> FeaturesViewHolder(ItemInfoFeaturesBinding.inflate(inflater, parent, false))
@@ -86,6 +92,52 @@ class InfoListAdapter(
         private fun TextView.setOptionalText(value: String?) {
             text = value
             isVisible = value != null
+        }
+    }
+
+    private class ChartViewHolder(
+        private val binding: ItemInfoChartBinding,
+        private val onChartMode: (Int) -> Unit,
+    ) : ItemViewHolder(binding) {
+
+        private val buttons = listOf(binding.modeFirst, binding.modeSecond)
+        private val modeListener = MaterialButtonToggleGroup.OnButtonCheckedListener { _, checkedId, isChecked ->
+            if (isChecked) onChartMode(buttons.indexOfFirst { it.id == checkedId })
+        }
+
+        init {
+            binding.chartModes.addOnButtonCheckedListener(modeListener)
+        }
+
+        override fun bind(item: InfoListItem) {
+            val model = (item as InfoListItem.Chart).model
+            val context = binding.root.context
+            val value = model.value.asString(context)
+            binding.chartValue.text = value
+            binding.chartCaption.text = model.caption?.asString(context)
+            binding.chartCaption.isVisible = model.caption != null
+            binding.chartModes.isVisible = model.modes.size > 1
+            buttons.forEachIndexed { index, button ->
+                val label = model.modes.getOrNull(index)
+                button.isVisible = label != null
+                button.text = label?.asString(context)
+            }
+            // Syncing the checked button must not echo back as a user selection.
+            binding.chartModes.removeOnButtonCheckedListener(modeListener)
+            buttons.getOrNull(model.selectedMode)?.let { binding.chartModes.check(it.id) }
+            binding.chartModes.addOnButtonCheckedListener(modeListener)
+            binding.chart.setData(
+                points = model.points,
+                capacity = model.capacity,
+                axisMin = model.axisMin,
+                axisMax = model.axisMax,
+                axisMinLabel = model.axisMinLabel.asString(context),
+                axisMaxLabel = model.axisMaxLabel.asString(context),
+                timeLabels = model.timeLabels.map { it.asString(context) },
+            )
+            val mode = model.modes.getOrNull(model.selectedMode)?.asString(context)
+            binding.chart.contentDescription = listOfNotNull(mode, value, model.caption?.asString(context))
+                .joinToString(", ")
         }
     }
 
@@ -210,6 +262,7 @@ class InfoListAdapter(
         const val TYPE_HEADER = 1
         const val TYPE_ROW = 2
         const val TYPE_FEATURES = 3
+        const val TYPE_CHART = 4
         const val UNSUPPORTED_ALPHA = 0.7f
     }
 }

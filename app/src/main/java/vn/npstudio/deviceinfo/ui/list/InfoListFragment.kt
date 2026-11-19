@@ -49,6 +49,9 @@ abstract class InfoListFragment : Fragment() {
     /** Called after the user grants a permission requested from a row. */
     protected open fun onPermissionGranted() = Unit
 
+    /** Called when the user picks a mode on the chart card. */
+    protected open fun onChartModeSelected(index: Int) = Unit
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -61,7 +64,11 @@ abstract class InfoListFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         pendingPermission = savedInstanceState?.getString(KEY_PENDING_PERMISSION)
-        val adapter = InfoListAdapter(onAction = ::onRowAction, onCopy = ::copyToClipboard)
+        val adapter = InfoListAdapter(
+            onAction = ::onRowAction,
+            onCopy = ::copyToClipboard,
+            onChartMode = ::onChartModeSelected,
+        )
         binding.infoList.adapter = adapter
         // Live tabs rebind every second; skip the change cross-fade.
         (binding.infoList.itemAnimator as? SimpleItemAnimator)?.supportsChangeAnimations = false

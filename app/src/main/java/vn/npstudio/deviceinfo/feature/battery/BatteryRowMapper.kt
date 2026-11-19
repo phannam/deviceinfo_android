@@ -8,41 +8,67 @@ import vn.npstudio.deviceinfo.domain.model.BatteryStatus
 import vn.npstudio.deviceinfo.domain.model.PowerSource
 import vn.npstudio.deviceinfo.domain.model.TemperatureUnit
 import vn.npstudio.deviceinfo.ui.format.ValueFormatter
+import vn.npstudio.deviceinfo.ui.list.HeroUiModel
 import vn.npstudio.deviceinfo.ui.list.InfoRowUiModel
 import vn.npstudio.deviceinfo.ui.list.InfoSection
 import vn.npstudio.deviceinfo.ui.list.reportRows
+import kotlin.math.roundToInt
 
 object BatteryRowMapper {
 
     /** Below this level the charge counter is too coarse to estimate full capacity. */
     private const val MIN_LEVEL_FOR_CAPACITY = 10
+    private const val SEPARATOR = " · "
+
+    /** Estimates outside this band of the design capacity are counter glitches, not battery wear. */
+    private val CAPACITY_HEALTH_RANGE = 50..120
+
+    /** Level and status live in the hero; the share report gets them as rows via [map]. */
+    fun hero(info: BatteryInfo, unit: TemperatureUnit): HeroUiModel = HeroUiModel(
+        badge = info.levelPercent?.let { "$it%" },
+        badgeIcon = R.drawable.ic_battery_std.takeIf { info.levelPercent == null },
+        title = status(info.status),
+        subtitle = UiText.Joined(
+            listOf(
+                UiText.res(R.string.hero_battery_current, milliamps(info.currentNowMicroamps)),
+                UiText.res(R.string.hero_battery_power, watts(powerWatts(info))),
+            ),
+            SEPARATOR,
+        ),
+        detail = listOfNotNull(
+            timeToFull(info)?.let { UiText.res(R.string.hero_battery_full_in, it) },
+            info.powerSource?.takeIf { it != PowerSource.NONE }?.let(::powerSource),
+            info.temperatureTenthsCelsius?.let { temperature(it, unit) },
+        ).takeIf { it.isNotEmpty() }?.let { UiText.Joined(it, SEPARATOR) },
+    )
 
     fun sections(info: BatteryInfo, unit: TemperatureUnit): List<InfoSection> = listOf(
         InfoSection(R.string.section_battery_status, R.drawable.ic_battery_std, statusRows(info, unit)),
         InfoSection(R.string.section_electrical, R.drawable.ic_flash_on, electricalRows(info)),
+        InfoSection(R.string.section_battery_capacity, R.drawable.ic_pie_chart, capacityRows(info)),
     )
 
-    fun map(info: BatteryInfo, unit: TemperatureUnit): List<InfoRowUiModel> = sections(info, unit).reportRows()
+    fun map(info: BatteryInfo, unit: TemperatureUnit): List<InfoRowUiModel> =
+        summaryRows(info) + sections(info, unit).reportRows()
 
-    private fun statusRows(info: BatteryInfo, unit: TemperatureUnit) = listOf(
+    private fun summaryRows(info: BatteryInfo) = listOf(
         InfoRowUiModel(
             R.string.label_battery_level,
             info.levelPercent?.let { UiText.res(R.string.value_percent_int, it) } ?: ValueFormatter.unavailable,
             info.levelPercent,
         ),
         InfoRowUiModel(R.string.label_battery_status, status(info.status)),
-        InfoRowUiModel(R.string.label_battery_power_source, powerSource(info.powerSource)),
+    )
+
+    private fun statusRows(info: BatteryInfo, unit: TemperatureUnit) = listOf(
         InfoRowUiModel(R.string.label_battery_health, health(info.health)),
         InfoRowUiModel(
             R.string.label_battery_temperature,
             info.temperatureTenthsCelsius?.let { temperature(it, unit) } ?: ValueFormatter.unavailable,
         ),
+        InfoRowUiModel(R.string.label_battery_power_source, powerSource(info.powerSource)),
         InfoRowUiModel(R.string.label_battery_technology, ValueFormatter.text(info.technology)),
         InfoRowUiModel(R.string.label_battery_present, ValueFormatter.yesNo(info.present)),
-        InfoRowUiModel(
-            R.string.label_battery_cycle_count,
-            info.cycleCount?.let(ValueFormatter::number) ?: ValueFormatter.unavailable,
-        ),
         InfoRowUiModel(R.string.label_battery_saver, ValueFormatter.onOff(info.powerSaveMode)),
     )
 
@@ -54,24 +80,48 @@ object BatteryRowMapper {
         ),
         InfoRowUiModel(R.string.label_battery_current_now, milliamps(info.currentNowMicroamps)),
         InfoRowUiModel(R.string.label_battery_current_average, milliamps(info.currentAverageMicroamps)),
-        InfoRowUiModel(
-            R.string.label_battery_charge_counter,
-            info.chargeCounterMicroampHours?.let { UiText.res(R.string.value_milliamp_hours, it / 1_000) }
-                ?: ValueFormatter.unavailable,
-        ),
-        InfoRowUiModel(
-            R.string.label_battery_estimated_capacity,
-            estimatedCapacityMah(info)?.let { UiText.res(R.string.value_milliamp_hours, it) }
-                ?: ValueFormatter.unavailable,
-        ),
-        InfoRowUiModel(
-            R.string.label_battery_time_to_full,
-            info.chargeTimeRemainingMillis
-                ?.takeIf { info.status == BatteryStatus.CHARGING }
-                ?.let(ValueFormatter::hoursMinutes)
-                ?: ValueFormatter.unavailable,
-        ),
+        InfoRowUiModel(R.string.label_battery_power, watts(powerWatts(info))),
+        InfoRowUiModel(R.string.label_battery_time_to_full, timeToFull(info) ?: ValueFormatter.unavailable),
     )
+
+    private fun capacityRows(info: BatteryInfo): List<InfoRowUiModel> {
+        val health = capacityHealthPercent(info)
+        return listOf(
+            InfoRowUiModel(R.string.label_battery_design_capacity, milliampHours(info.designCapacityMah)),
+            InfoRowUiModel(R.string.label_battery_estimated_capacity, milliampHours(estimatedCapacityMah(info))),
+            InfoRowUiModel(
+                R.string.label_battery_capacity_health,
+                health?.let { UiText.res(R.string.value_percent_int, it) } ?: ValueFormatter.unavailable,
+                health?.coerceAtMost(100),
+            ),
+            InfoRowUiModel(
+                R.string.label_battery_charge_counter,
+                milliampHours(info.chargeCounterMicroampHours?.let { it / 1_000 }),
+            ),
+            InfoRowUiModel(
+                R.string.label_battery_cycle_count,
+                info.cycleCount?.let(ValueFormatter::number) ?: ValueFormatter.unavailable,
+            ),
+        )
+    }
+
+    /** Signed like the current: positive while charging. */
+    fun powerWatts(info: BatteryInfo): Double? {
+        val millivolts = info.voltageMillivolts ?: return null
+        val microamps = info.currentNowMicroamps ?: return null
+        return millivolts.toDouble() * microamps / 1e9
+    }
+
+    /** Estimated full capacity as a percentage of the design capacity. */
+    fun capacityHealthPercent(info: BatteryInfo): Int? {
+        val design = info.designCapacityMah?.takeIf { it > 0 } ?: return null
+        val estimated = estimatedCapacityMah(info) ?: return null
+        return (estimated * 100.0 / design).roundToInt().takeIf { it in CAPACITY_HEALTH_RANGE }
+    }
+
+    private fun timeToFull(info: BatteryInfo): UiText? = info.chargeTimeRemainingMillis
+        ?.takeIf { info.status == BatteryStatus.CHARGING }
+        ?.let(ValueFormatter::hoursMinutes)
 
     /** Charge counter scaled to 100 %, in mAh. */
     fun estimatedCapacityMah(info: BatteryInfo): Int? {
@@ -92,6 +142,12 @@ object BatteryRowMapper {
 
     private fun milliamps(microamps: Int?): UiText =
         microamps?.let { UiText.res(R.string.value_milliamps, it / 1_000) } ?: ValueFormatter.unavailable
+
+    private fun milliampHours(mah: Int?): UiText =
+        mah?.let { UiText.res(R.string.value_milliamp_hours, it) } ?: ValueFormatter.unavailable
+
+    private fun watts(watts: Double?): UiText =
+        watts?.let { UiText.res(R.string.value_watts, it) } ?: ValueFormatter.unavailable
 
     private fun status(status: BatteryStatus): UiText = UiText.res(
         when (status) {

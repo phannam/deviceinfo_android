@@ -140,6 +140,7 @@
                     android:text="@string/storage_access_media_grant" />
 
                 <TextView
+                    android:id="@+id/folders_hint"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/smallGap"

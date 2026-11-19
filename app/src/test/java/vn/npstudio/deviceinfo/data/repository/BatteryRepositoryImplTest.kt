@@ -29,10 +29,10 @@ class BatteryRepositoryImplTest {
         createRepository().observe().test {
             assertEquals(sampleBatteryInfo, awaitItem())
 
-            dataSource.properties = sampleBatteryProperties.copy(currentNow = -300_000)
+            dataSource.properties = sampleBatteryProperties.copy(currentNow = 300_000)
             val polled = awaitItem()
             assertEquals(2_000L, testScheduler.currentTime)
-            assertEquals(-300_000, polled.currentNowMicroamps)
+            assertEquals(300_000, polled.currentNowMicroamps)
 
             dataSource.broadcasts.emit(sampleBatteryBroadcast.copy(level = 81))
             assertEquals(81, awaitItem().levelPercent)

@@ -11,6 +11,30 @@ class InfoListItemTest {
     private val feature = FeatureUiModel(UiText.Dynamic("NFC"), supported = true)
 
     @Test
+    fun from_chartFollowsHeroBeforeSections() {
+        val hero = HeroUiModel(title = UiText.Dynamic("Charging"))
+        val chart = ChartUiModel(
+            value = UiText.Dynamic("1.90 W"),
+            caption = null,
+            modes = emptyList(),
+            selectedMode = 0,
+            points = listOf(1f, null),
+            capacity = 60,
+            axisMin = -1f,
+            axisMax = 1f,
+            axisMinLabel = UiText.Dynamic("-1"),
+            axisMaxLabel = UiText.Dynamic("1"),
+            timeLabels = emptyList(),
+        )
+        val state = InfoListUiState(sections = listOf(InfoSection(rows = listOf(row))), hero = hero, chart = chart)
+
+        assertEquals(
+            listOf(InfoListItem.Hero(hero), InfoListItem.Chart(chart), InfoListItem.Row(0, row, RowPosition.SINGLE)),
+            InfoListItem.from(state),
+        )
+    }
+
+    @Test
     fun from_headerRowsAndFeaturesShareOneCard() {
         val hero = HeroUiModel(badge = "34", badgeLabel = UiText.Dynamic("API"), title = UiText.Dynamic("Android 14"))
         val state = InfoListUiState(

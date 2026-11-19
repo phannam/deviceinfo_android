@@ -31,6 +31,8 @@ import vn.npstudio.deviceinfo.data.source.FileContentDataSource
 import vn.npstudio.deviceinfo.data.source.FileContentDataSourceImpl
 import vn.npstudio.deviceinfo.data.source.AppCacheDataSource
 import vn.npstudio.deviceinfo.data.source.AppCacheDataSourceImpl
+import vn.npstudio.deviceinfo.data.source.AllFilesDataSource
+import vn.npstudio.deviceinfo.data.source.AllFilesDataSourceImpl
 import vn.npstudio.deviceinfo.data.source.FileDeleteDataSource
 import vn.npstudio.deviceinfo.data.source.FileDeleteDataSourceImpl
 import vn.npstudio.deviceinfo.data.source.MediaStoreFileDataSource
@@ -83,6 +85,9 @@ abstract class DataSourceModule {
 
     @Binds
     abstract fun bindFileDeleteDataSource(impl: FileDeleteDataSourceImpl): FileDeleteDataSource
+
+    @Binds
+    abstract fun bindAllFilesDataSource(impl: AllFilesDataSourceImpl): AllFilesDataSource
 
     @Binds
     abstract fun bindAppCacheDataSource(impl: AppCacheDataSourceImpl): AppCacheDataSource

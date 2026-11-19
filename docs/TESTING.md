@@ -17,15 +17,18 @@
     fallbacks, offline cores, 1 s polling (virtual time), unreadable sysfs
     emits an empty list and completes. Uses `FakeSysFsReader`.
   - `data/source/BatteryParserTest`: level percent, µA unsupported values
-    (`Int.MIN_VALUE`, `0`), status/plug/health constants, missing extras.
+    (`Int.MIN_VALUE`, `0`), mA scaling and sign fix by status, design capacity
+    and sysfs cycle-count fallback, status/plug/health constants, missing extras.
   - `data/repository/BatteryRepositoryImplTest`: broadcast + 2 s property
     poll combined (virtual time), unchanged polls are not re-emitted.
   - `feature/battery/BatteryRowMapperTest`: units (°C, °F, V, mA, mAh), enum
-    strings, estimated capacity rules, time to full only while charging,
-    unavailable values.
+    strings, estimated capacity rules, power (V × A), capacity vs design
+    plausibility band, hero, time to full only while charging, unavailable values.
+  - `feature/battery/BatteryChartMapperTest`: nice axis bounds, signed axis,
+    gaps kept, empty history.
   - `feature/battery/BatteryViewModelTest`: live updates, re-mapping when
-    the temperature unit changes, and upstream stop 5 s after the last
-    subscriber.
+    the temperature unit changes, one chart sample per 2 s tick and mode
+    switch, and upstream stop 5 s after the last subscriber.
   - `feature/config/ConfigViewModelTest`: state from stored config; dark mode,
     temperature unit, and primary/accent color selections update state and
     persist.
@@ -63,7 +66,7 @@
   - `feature/system/SystemViewModelTest`: sections update when uptime ticks.
   - `data/source/SystemPropertiesParserTest`: `getprop` output parsing,
     SELinux modes, partition flags.
-  - `ui/list/InfoListItemTest`: flattening sections into hero / header /
+  - `ui/list/InfoListItemTest`: flattening sections into hero / chart / header /
     row / feature items, empty sections skipped, `reportRows()`.
   - `feature/display/DisplayRowMapperTest`: resolution and window rows,
     density bucket, estimated diagonal, refresh rates, HDR ordering and None,

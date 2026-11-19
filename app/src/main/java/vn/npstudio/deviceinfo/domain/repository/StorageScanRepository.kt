@@ -12,6 +12,9 @@ import vn.npstudio.deviceinfo.domain.model.StorageScan
 interface StorageScanRepository {
     val lastScan: StateFlow<StorageScan?>
 
+    /** True when scanning the whole storage with all-files access; then there are no SAF folders. */
+    val usesAllFilesAccess: Boolean get() = false
+
     fun mediaAccess(): MediaAccess
 
     fun grantedTrees(): List<String>

@@ -2,6 +2,7 @@ package vn.npstudio.deviceinfo.feature.storage.detail
 
 import android.content.res.ColorStateList
 import android.graphics.Bitmap
+import android.media.ThumbnailUtils
 import android.net.Uri
 import android.os.Build
 import android.util.LruCache
@@ -9,6 +10,7 @@ import android.util.Size
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.ImageView
+import androidx.annotation.RequiresApi
 import androidx.core.view.updatePaddingRelative
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
@@ -22,9 +24,11 @@ import vn.npstudio.deviceinfo.R
 import vn.npstudio.deviceinfo.databinding.ItemStorageFileBinding
 import vn.npstudio.deviceinfo.databinding.ItemStorageGroupBinding
 import vn.npstudio.deviceinfo.domain.model.FileCategory
+import vn.npstudio.deviceinfo.domain.model.FileSource
 import vn.npstudio.deviceinfo.domain.model.ScannedFile
 import vn.npstudio.deviceinfo.feature.storage.iconRes
 import vn.npstudio.deviceinfo.ui.format.ValueFormatter
+import java.io.File
 import java.time.ZoneId
 import java.util.Locale
 
@@ -111,10 +115,24 @@ class StorageDetailAdapter(
         val size = view.resources.getDimensionPixelSize(R.dimen.storageThumbSize)
         scope.launch {
             val bitmap = withContext(Dispatchers.IO) {
-                runCatching { view.context.contentResolver.loadThumbnail(Uri.parse(file.uri), Size(size, size), null) }.getOrNull()
+                runCatching { thumbnail(view, file, Size(size, size)) }.getOrNull()
             } ?: return@launch
             thumbnails.put(file.uri, bitmap)
             if (view.tag == file.uri) showBitmap(view, bitmap)
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.Q)
+    private fun thumbnail(view: ImageView, file: ScannedFile, size: Size): Bitmap {
+        val path = file.path
+        // file:// URIs (all-files mode) aren't served by ContentResolver.loadThumbnail.
+        if (file.source != FileSource.FILE_SYSTEM || path == null) {
+            return view.context.contentResolver.loadThumbnail(Uri.parse(file.uri), size, null)
+        }
+        return if (file.category == FileCategory.VIDEO) {
+            ThumbnailUtils.createVideoThumbnail(File(path), size, null)
+        } else {
+            ThumbnailUtils.createImageThumbnail(File(path), size, null)
         }
     }
 

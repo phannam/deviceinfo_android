@@ -12,7 +12,9 @@ data class BatteryInfo(
     val technology: String?,
     val present: Boolean?,
     val cycleCount: Int?,
-    /** Signed microamperes per the API contract; some OEMs report mA or flip the sign. */
+    /** Rated capacity from the device power profile. */
+    val designCapacityMah: Int?,
+    /** Microamperes, positive while charging. Values reported in mA or with a flipped sign are normalized. */
     val currentNowMicroamps: Int?,
     val currentAverageMicroamps: Int?,
     val chargeCounterMicroampHours: Int?,

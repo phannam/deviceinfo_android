@@ -5,6 +5,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import vn.npstudio.deviceinfo.data.PollingIntervals
@@ -21,10 +22,16 @@ class BatteryRepositoryImpl @Inject constructor(
     private val pollingIntervals: PollingIntervals,
 ) : BatteryRepository {
 
-    override fun observe(): Flow<BatteryInfo> =
-        combine(batteryDataSource.batteryChanges(), properties(), BatteryParser::parse)
-            .distinctUntilChanged()
-            .flowOn(ioDispatcher)
+    override fun observe(): Flow<BatteryInfo> = flow {
+        val extras = batteryDataSource.readExtras()
+        emitAll(
+            combine(batteryDataSource.batteryChanges(), properties()) { broadcast, properties ->
+                BatteryParser.parse(broadcast, properties, extras)
+            },
+        )
+    }
+        .distinctUntilChanged()
+        .flowOn(ioDispatcher)
 
     private fun properties(): Flow<BatteryProperties> = flow {
         while (true) {

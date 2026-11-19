@@ -8,6 +8,7 @@ import vn.npstudio.deviceinfo.domain.model.BatteryHealth
 import vn.npstudio.deviceinfo.domain.model.BatteryStatus
 import vn.npstudio.deviceinfo.domain.model.PowerSource
 import vn.npstudio.deviceinfo.testing.sampleBatteryBroadcast
+import vn.npstudio.deviceinfo.testing.sampleBatteryExtras
 import vn.npstudio.deviceinfo.testing.sampleBatteryInfo
 import vn.npstudio.deviceinfo.testing.sampleBatteryProperties
 
@@ -15,7 +16,10 @@ class BatteryParserTest {
 
     @Test
     fun parse_normalizesRawValues() {
-        assertEquals(sampleBatteryInfo, BatteryParser.parse(sampleBatteryBroadcast, sampleBatteryProperties))
+        assertEquals(
+            sampleBatteryInfo,
+            BatteryParser.parse(sampleBatteryBroadcast, sampleBatteryProperties, sampleBatteryExtras),
+        )
     }
 
     @Test
@@ -27,9 +31,29 @@ class BatteryParserTest {
 
     @Test
     fun current_treatsMinValueAndZeroAsUnsupported() {
-        assertEquals(-450_000, BatteryParser.current(-450_000))
-        assertNull(BatteryParser.current(Int.MIN_VALUE))
-        assertNull(BatteryParser.current(0))
+        assertNull(BatteryParser.current(Int.MIN_VALUE, BatteryStatus.CHARGING))
+        assertNull(BatteryParser.current(0, BatteryStatus.CHARGING))
+    }
+
+    @Test
+    fun current_scalesMilliampsAndFixesSignByStatus() {
+        assertEquals(1_200_000, BatteryParser.current(1_200, BatteryStatus.CHARGING))
+        assertEquals(-450_000, BatteryParser.current(450_000, BatteryStatus.DISCHARGING))
+        assertEquals(450_000, BatteryParser.current(-450_000, BatteryStatus.CHARGING))
+        assertEquals(-20_000, BatteryParser.current(-20_000, BatteryStatus.FULL))
+    }
+
+    @Test
+    fun parse_extrasFillDesignCapacityAndCycleCountFallback() {
+        val extras = BatteryExtras(designCapacityMah = 4_499.6, cycleCount = 212)
+
+        val legacy = BatteryParser.parse(sampleBatteryBroadcast, sampleBatteryProperties, extras)
+        assertEquals(4_500, legacy.designCapacityMah)
+        assertEquals(212, legacy.cycleCount)
+
+        val reported = BatteryParser.parse(sampleBatteryBroadcast.copy(cycleCount = 7), sampleBatteryProperties, extras)
+        assertEquals(7, reported.cycleCount)
+        assertNull(BatteryParser.parse(sampleBatteryBroadcast, sampleBatteryProperties).designCapacityMah)
     }
 
     @Test

@@ -2,8 +2,11 @@ package vn.npstudio.deviceinfo.domain.model
 
 enum class FileCategory { IMAGE, VIDEO, AUDIO, DOCUMENT, APK, OTHER }
 
-/** Where a file was found; decides how it is deleted (MediaStore delete request or `DocumentsContract`). */
-enum class FileSource { MEDIA_STORE, DOCUMENT_TREE }
+/**
+ * Where a file was found; decides how it is deleted (MediaStore delete request, `DocumentsContract`,
+ * or `java.io.File` with all-files access).
+ */
+enum class FileSource { MEDIA_STORE, DOCUMENT_TREE, FILE_SYSTEM }
 
 /** [uri] is a content URI; [path] is a display path such as `/storage/emulated/0/Download/a.apk`, if known. */
 data class ScannedFile(

@@ -13,6 +13,11 @@ sealed interface InfoListItem {
         override val position: RowPosition get() = RowPosition.SINGLE
     }
 
+    data class Chart(val model: ChartUiModel) : InfoListItem {
+        override val key: Any get() = "chart"
+        override val position: RowPosition get() = RowPosition.SINGLE
+    }
+
     data class Header(
         val section: Int,
         val title: UiText,
@@ -37,6 +42,7 @@ sealed interface InfoListItem {
     companion object {
         fun from(state: InfoListUiState): List<InfoListItem> = buildList {
             state.hero?.let { add(Hero(it)) }
+            state.chart?.let { add(Chart(it)) }
             state.sections.forEachIndexed { index, section ->
                 val hasHeader = section.title != null
                 val hasFeatures = section.features.isNotEmpty()

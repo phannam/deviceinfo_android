@@ -20,6 +20,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import vn.npstudio.deviceinfo.R
 import vn.npstudio.deviceinfo.common.extension.applySystemBarPadding
 import vn.npstudio.deviceinfo.common.extension.collectWithLifecycle
+import vn.npstudio.deviceinfo.data.source.AllFilesDataSourceImpl
 import vn.npstudio.deviceinfo.data.source.DocumentTreeDataSourceImpl
 import vn.npstudio.deviceinfo.data.source.MediaStoreFileDataSourceImpl
 import vn.npstudio.deviceinfo.databinding.ActivityStorageAnalysisBinding
@@ -60,7 +61,10 @@ class StorageAnalysisActivity : AppCompatActivity() {
         }
         binding.scrollView.applySystemBarPadding()
         binding.toolbar.setNavigationOnClickListener { finish() }
-        binding.grantMediaButton.setOnClickListener { mediaPermissions.launch(MediaStoreFileDataSourceImpl.requestPermissions) }
+        binding.grantMediaButton.setOnClickListener {
+            if (viewModel.uiState.value.allFilesAccess) requestAllFilesAccess()
+            else mediaPermissions.launch(MediaStoreFileDataSourceImpl.requestPermissions)
+        }
         binding.addFolderButton.setOnClickListener { runCatching { openTree.launch(null) } }
 
         viewModel.uiState.collectWithLifecycle(this) { render(it) }
@@ -74,25 +78,47 @@ class StorageAnalysisActivity : AppCompatActivity() {
     private fun render(state: StorageAnalysisUiState) {
         binding.scanProgress.isVisible = state.scanning || state.duplicates == null
         renderChart(state)
+        binding.foldersHint.isVisible = !state.allFilesAccess
+        binding.treeList.isVisible = !state.allFilesAccess
+        binding.addFolderButton.isVisible = !state.allFilesAccess
+        binding.grantMediaButton.setText(
+            if (state.allFilesAccess) R.string.storage_access_all_files_grant else R.string.storage_access_media_grant,
+        )
         binding.mediaAccessText.setText(
-            when (state.mediaAccess) {
-                MediaAccess.FULL -> R.string.storage_access_media_full
-                MediaAccess.PARTIAL -> if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q) {
-                    R.string.storage_access_media_read_only
-                } else {
-                    R.string.storage_access_media_partial
-                }
-                MediaAccess.NONE -> R.string.storage_access_media_none
+            when {
+                state.allFilesAccess && state.mediaAccess == MediaAccess.FULL -> R.string.storage_access_all_files_full
+                state.allFilesAccess -> R.string.storage_access_all_files_none
+                else -> mediaAccessText(state.mediaAccess)
             },
         )
         binding.grantMediaButton.isVisible = state.mediaAccess != MediaAccess.FULL
         binding.treeList.removeAllViews()
-        state.trees.forEach { tree ->
+        if (!state.allFilesAccess) state.trees.forEach { tree ->
             val row = ItemStorageTreeBinding.inflate(layoutInflater, binding.treeList, true)
             row.treePath.text = treePath(tree)
             row.treeRemove.setOnClickListener { viewModel.onTreeRemoved(tree) }
         }
         renderFindings(state)
+    }
+
+    private fun mediaAccessText(access: MediaAccess) = when (access) {
+        MediaAccess.FULL -> R.string.storage_access_media_full
+        MediaAccess.PARTIAL -> if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q) {
+            R.string.storage_access_media_read_only
+        } else {
+            R.string.storage_access_media_partial
+        }
+        MediaAccess.NONE -> R.string.storage_access_media_none
+    }
+
+    // Android 11+: the system settings page; older versions use the plain storage runtime permissions.
+    private fun requestAllFilesAccess() {
+        val intents = AllFilesDataSourceImpl.settingsIntents(this)
+        if (intents.isEmpty()) {
+            mediaPermissions.launch(AllFilesDataSourceImpl.LEGACY_PERMISSIONS)
+            return
+        }
+        intents.firstOrNull { runCatching { startActivity(it) }.isSuccess }
     }
 
     private fun renderChart(state: StorageAnalysisUiState) {
