@@ -30,7 +30,7 @@ import vn.npstudio.deviceinfo.feature.battery.BatteryRowMapper
 import vn.npstudio.deviceinfo.feature.cpu.CpuRowMapper
 import vn.npstudio.deviceinfo.feature.device.DeviceRowMapper
 import vn.npstudio.deviceinfo.feature.display.DisplayRowMapper
-import vn.npstudio.deviceinfo.feature.memory.MemoryRowMapper
+import vn.npstudio.deviceinfo.feature.storage.RamRowMapper
 import vn.npstudio.deviceinfo.feature.network.NetworkRowMapper
 import vn.npstudio.deviceinfo.feature.screentest.ScreenTestRowMapper
 import vn.npstudio.deviceinfo.feature.system.SystemRowMapper
@@ -90,7 +90,10 @@ class MainViewModel @Inject constructor(
                     CpuRowMapper.map(cpuRepository.getCpuInfo(), cpuRepository.observeFrequencies().first()),
                 ),
                 ReportSection(MainTab.NETWORK.titleRes, NetworkRowMapper.map(networkRepository.observe().first())),
-                ReportSection(MainTab.STORAGE.titleRes, StorageMapper.map(storageRepository.getVolumes())),
+                ReportSection(
+                    MainTab.STORAGE.titleRes,
+                    RamRowMapper.map(memoryRepository.observeRam().first()) + StorageMapper.map(storageRepository.getVolumes()),
+                ),
                 ReportSection(
                     MainTab.BATTERY.titleRes,
                     BatteryRowMapper.map(
@@ -99,10 +102,6 @@ class MainViewModel @Inject constructor(
                     ),
                 ),
                 ReportSection(MainTab.DISPLAY.titleRes, DisplayRowMapper.map(displayRepository.getDisplayInfo(), window)),
-                ReportSection(
-                    MainTab.MEMORY.titleRes,
-                    MemoryRowMapper.map(memoryRepository.observeRam().first(), memoryRepository.getStorageInfo()),
-                ),
                 ReportSection(MainTab.SCREEN_TEST.titleRes, ScreenTestRowMapper.map(screenTestResultRepository.result.value)),
             )
             _effects.send(MainUiEffect.Share(sections))

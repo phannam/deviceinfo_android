@@ -1,13 +1,12 @@
 package vn.npstudio.deviceinfo.feature.storage
 
-import android.content.Intent
 import android.os.Bundle
-import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -17,6 +16,8 @@ import vn.npstudio.deviceinfo.common.extension.collectWithLifecycle
 import vn.npstudio.deviceinfo.databinding.FragmentStorageBinding
 import vn.npstudio.deviceinfo.databinding.ItemStorageLegendBinding
 import vn.npstudio.deviceinfo.databinding.ItemStorageVolumeBinding
+import vn.npstudio.deviceinfo.feature.storage.analysis.StorageAnalysisActivity
+import vn.npstudio.deviceinfo.feature.storage.clean.StorageCleanActivity
 
 @AndroidEntryPoint
 class StorageFragment : Fragment() {
@@ -35,7 +36,7 @@ class StorageFragment : Fragment() {
         binding.storageScroll.applySystemBarPadding()
         viewModel.uiState.collectWithLifecycle(viewLifecycleOwner, Lifecycle.State.STARTED) { state ->
             binding.loadingIndicator.isVisible = state.loading
-            bindVolumes(state.volumes)
+            bindVolumes(listOfNotNull(state.ram) + state.volumes)
         }
     }
 
@@ -55,6 +56,7 @@ class StorageFragment : Fragment() {
         volumes.forEach { model ->
             val card = ItemStorageVolumeBinding.inflate(layoutInflater, container, true)
             val context = card.root.context
+            card.volumeIcon.setImageResource(model.icon)
             card.volumeTitle.text = model.title.asString(context)
             card.volumeType.text = model.type
             card.volumeType.isVisible = model.type != null
@@ -68,12 +70,15 @@ class StorageFragment : Fragment() {
                 legend.legendValue.text = segment.value.asString(context)
             }
             card.volumeActions.isVisible = model.showActions
-            card.cleanButton.setOnClickListener { openSystemStorage() }
-            card.analyzeButton.setOnClickListener { openSystemStorage() }
+            card.cleanButton.isVisible = CLEAN_ENABLED
+            card.cleanButton.setOnClickListener { startActivity(StorageCleanActivity.intent(requireContext())) }
+            if (!CLEAN_ENABLED) card.analyzeButton.updateLayoutParams<ViewGroup.MarginLayoutParams> { marginStart = 0 }
+            card.analyzeButton.setOnClickListener { startActivity(StorageAnalysisActivity.intent(requireContext())) }
         }
     }
 
-    private fun openSystemStorage() {
-        runCatching { startActivity(Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS)) }
+    private companion object {
+        // Clean needs all-files access to find data; kept but hidden while the app uses MediaStore + SAF only.
+        const val CLEAN_ENABLED = false
     }
 }

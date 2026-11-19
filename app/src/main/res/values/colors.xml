@@ -32,4 +32,11 @@
     <color name="storage_segment_apps">#28A6B3</color>
     <color name="storage_segment_system">#F2A541</color>
     <color name="storage_segment_free">#D5D9DC</color>
+    <color name="storage_cat_image">#28A6B3</color>
+    <color name="storage_cat_video">#7E57C2</color>
+    <color name="storage_cat_audio">#F2A541</color>
+    <color name="storage_cat_document">#42A5F5</color>
+    <color name="storage_cat_apk">#66BB6A</color>
+    <color name="storage_cat_other">#8D99A3</color>
+    <color name="storage_finding">#E5484D</color>
 </resources>

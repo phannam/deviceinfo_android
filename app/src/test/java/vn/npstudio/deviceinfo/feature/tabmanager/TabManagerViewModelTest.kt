@@ -48,7 +48,6 @@ class TabManagerViewModelTest {
                     TabId.STORAGE,
                     TabId.BATTERY,
                     TabId.DISPLAY,
-                    TabId.MEMORY,
                     TabId.SCREEN_TEST,
                 ),
                 awaitItem().items.map { it.id },
@@ -81,17 +80,17 @@ class TabManagerViewModelTest {
 
     @Test
     fun lastVisibleTab_cannotBeHidden() {
-        repository.saveTabs(TabPreferences(hidden = TabId.entries.toSet() - TabId.MEMORY))
+        repository.saveTabs(TabPreferences(hidden = TabId.entries.toSet() - TabId.DISPLAY))
         val viewModel = TabManagerViewModel(repository)
 
-        val memory = viewModel.items().single { it.id == TabId.MEMORY }
-        assertFalse(memory.toggleEnabled)
-        assertTrue(viewModel.items().filter { it.id != TabId.MEMORY }.all { it.toggleEnabled })
+        val last = viewModel.items().single { it.id == TabId.DISPLAY }
+        assertFalse(last.toggleEnabled)
+        assertTrue(viewModel.items().filter { it.id != TabId.DISPLAY }.all { it.toggleEnabled })
 
-        viewModel.onToggled(TabId.MEMORY, false)
+        viewModel.onToggled(TabId.DISPLAY, false)
         viewModel.onSave()
 
-        assertEquals(TabId.entries.toSet() - TabId.MEMORY, repository.tabs.value.hidden)
+        assertEquals(TabId.entries.toSet() - TabId.DISPLAY, repository.tabs.value.hidden)
     }
 
     @Test

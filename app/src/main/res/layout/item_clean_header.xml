@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A Clean group: tap to expand, checkbox selects every entry. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/smallGap"
+    android:layout_marginBottom="@dimen/tinyGap"
+    android:background="@drawable/bg_row_single"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/tabManagerItemHeight"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/mediumGap"
+    android:paddingEnd="@dimen/tinyGap">
+
+    <ImageView
+        android:id="@+id/header_icon"
+        android:layout_width="@dimen/configIconSize"
+        android:layout_height="@dimen/configIconSize"
+        android:importantForAccessibility="no"
+        app:tint="?attr/colorPrimaryOnBackground"
+        tools:src="@drawable/ic_cleaning" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/mediumGap"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/header_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textColor="?attr/colorOnSurface"
+            tools:text="Application cache" />
+
+        <TextView
+            android:id="@+id/header_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            tools:text="12 items" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/header_size"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAppearance="?attr/textAppearanceTitleSmall"
+        android:textColor="?attr/colorPrimaryOnBackground"
+        tools:text="320 MB" />
+
+    <ImageView
+        android:id="@+id/header_expand"
+        android:layout_width="@dimen/rowActionIconSize"
+        android:layout_height="@dimen/rowActionIconSize"
+        android:layout_marginStart="@dimen/tinyGap"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_chevron_right"
+        app:tint="?attr/colorOnSurfaceVariant" />
+
+    <com.google.android.material.checkbox.MaterialCheckBox
+        android:id="@+id/header_check"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+</LinearLayout>

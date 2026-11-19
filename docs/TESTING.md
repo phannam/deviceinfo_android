@@ -41,10 +41,11 @@
   - `data/repository/AppConfigRepositoryImplTest`: defaults, loading stored
     values, setters persist, `saveTabs` normalizes (fake data source).
   - `ui/list/RowPositionTest`: single/top/middle/bottom mapping.
-  - `feature/memory/MemoryRowMapperTest`: decimal byte units, used-percent
+  - `feature/storage/RamRowMapperTest`: decimal byte units, used-percent
     bars, unavailable values without bars.
-  - `feature/memory/MemoryViewModelTest`: live RAM combined with storage;
-    `onResumed()` reloads storage.
+  - `feature/storage/StorageMapperTest`: also the RAM card.
+  - `feature/storage/CleanListBuilderTest`: default selection, partial group
+    checks, totals, usage-access prompt.
   - `feature/screentest/ScreenTestViewModelTest`: pattern order, result
     prompt after the last pattern, 2 s hint timer restarted per pattern,
     Save stores checked defects, Discard stores nothing.

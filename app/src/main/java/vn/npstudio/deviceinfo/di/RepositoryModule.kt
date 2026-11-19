@@ -4,6 +4,7 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import vn.npstudio.deviceinfo.data.repository.AppCacheRepositoryImpl
 import vn.npstudio.deviceinfo.data.repository.AppConfigRepositoryImpl
 import vn.npstudio.deviceinfo.data.repository.BatteryRepositoryImpl
 import vn.npstudio.deviceinfo.data.repository.CpuRepositoryImpl
@@ -11,9 +12,11 @@ import vn.npstudio.deviceinfo.data.repository.DeviceInfoRepositoryImpl
 import vn.npstudio.deviceinfo.data.repository.DisplayRepositoryImpl
 import vn.npstudio.deviceinfo.data.repository.MemoryRepositoryImpl
 import vn.npstudio.deviceinfo.data.repository.StorageRepositoryImpl
+import vn.npstudio.deviceinfo.data.repository.StorageScanRepositoryImpl
 import vn.npstudio.deviceinfo.data.repository.NetworkRepositoryImpl
 import vn.npstudio.deviceinfo.data.repository.ScreenTestResultRepositoryImpl
 import vn.npstudio.deviceinfo.data.repository.SystemInfoRepositoryImpl
+import vn.npstudio.deviceinfo.domain.repository.AppCacheRepository
 import vn.npstudio.deviceinfo.domain.repository.AppConfigRepository
 import vn.npstudio.deviceinfo.domain.repository.BatteryRepository
 import vn.npstudio.deviceinfo.domain.repository.CpuRepository
@@ -21,6 +24,7 @@ import vn.npstudio.deviceinfo.domain.repository.DeviceInfoRepository
 import vn.npstudio.deviceinfo.domain.repository.DisplayRepository
 import vn.npstudio.deviceinfo.domain.repository.MemoryRepository
 import vn.npstudio.deviceinfo.domain.repository.StorageRepository
+import vn.npstudio.deviceinfo.domain.repository.StorageScanRepository
 import vn.npstudio.deviceinfo.domain.repository.NetworkRepository
 import vn.npstudio.deviceinfo.domain.repository.ScreenTestResultRepository
 import vn.npstudio.deviceinfo.domain.repository.SystemInfoRepository
@@ -54,8 +58,14 @@ abstract class RepositoryModule {
     abstract fun bindStorageRepository(impl: StorageRepositoryImpl): StorageRepository
 
     @Binds
+    abstract fun bindStorageScanRepository(impl: StorageScanRepositoryImpl): StorageScanRepository
+
+    @Binds
     abstract fun bindScreenTestResultRepository(impl: ScreenTestResultRepositoryImpl): ScreenTestResultRepository
 
     @Binds
     abstract fun bindAppConfigRepository(impl: AppConfigRepositoryImpl): AppConfigRepository
+
+    @Binds
+    abstract fun bindAppCacheRepository(impl: AppCacheRepositoryImpl): AppCacheRepository
 }

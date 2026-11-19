@@ -8,7 +8,6 @@ import vn.npstudio.deviceinfo.feature.battery.BatteryFragment
 import vn.npstudio.deviceinfo.feature.cpu.CpuFragment
 import vn.npstudio.deviceinfo.feature.device.DeviceFragment
 import vn.npstudio.deviceinfo.feature.display.DisplayFragment
-import vn.npstudio.deviceinfo.feature.memory.MemoryFragment
 import vn.npstudio.deviceinfo.feature.network.NetworkFragment
 import vn.npstudio.deviceinfo.feature.screentest.ScreenTestFragment
 import vn.npstudio.deviceinfo.feature.storage.StorageFragment
@@ -42,7 +41,6 @@ class MainTabAdapter(activity: FragmentActivity) : FragmentStateAdapter(activity
         MainTab.STORAGE -> StorageFragment()
         MainTab.BATTERY -> BatteryFragment()
         MainTab.DISPLAY -> DisplayFragment()
-        MainTab.MEMORY -> MemoryFragment()
         MainTab.SCREEN_TEST -> ScreenTestFragment()
     }
 }

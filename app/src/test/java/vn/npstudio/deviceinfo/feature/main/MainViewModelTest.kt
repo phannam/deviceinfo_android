@@ -15,7 +15,7 @@ import vn.npstudio.deviceinfo.feature.battery.BatteryRowMapper
 import vn.npstudio.deviceinfo.feature.cpu.CpuRowMapper
 import vn.npstudio.deviceinfo.feature.device.DeviceRowMapper
 import vn.npstudio.deviceinfo.feature.display.DisplayRowMapper
-import vn.npstudio.deviceinfo.feature.memory.MemoryRowMapper
+import vn.npstudio.deviceinfo.feature.storage.RamRowMapper
 import vn.npstudio.deviceinfo.feature.screentest.ScreenTestRowMapper
 import vn.npstudio.deviceinfo.feature.system.SystemRowMapper
 import vn.npstudio.deviceinfo.testing.FakeAppConfigLocalDataSource
@@ -38,7 +38,6 @@ import vn.npstudio.deviceinfo.testing.sampleDeviceInfo
 import vn.npstudio.deviceinfo.testing.sampleDisplayInfo
 import vn.npstudio.deviceinfo.testing.sampleFrequencies
 import vn.npstudio.deviceinfo.testing.sampleMemoryInfo
-import vn.npstudio.deviceinfo.testing.sampleStorageInfo
 import vn.npstudio.deviceinfo.testing.sampleSystemInfo
 import vn.npstudio.deviceinfo.testing.sampleWindowSnapshot
 import vn.npstudio.deviceinfo.ui.list.reportRows
@@ -86,7 +85,6 @@ class MainViewModelTest {
             assertEquals(
                 listOf(
                     MainTab.SCREEN_TEST,
-                    MainTab.MEMORY,
                     MainTab.DISPLAY,
                     MainTab.BATTERY,
                     MainTab.STORAGE,
@@ -115,8 +113,8 @@ class MainViewModelTest {
         val viewModel = createViewModel()
         viewModel.onTabSelected(MainTab.DISPLAY)
 
-        assertEquals(MainTab.MEMORY, viewModel.resolveSelectedTab(listOf(MainTab.MEMORY, MainTab.CPU)))
-        assertEquals(MainTab.MEMORY, viewModel.selectedTab.value)
+        assertEquals(MainTab.BATTERY, viewModel.resolveSelectedTab(listOf(MainTab.BATTERY, MainTab.CPU)))
+        assertEquals(MainTab.BATTERY, viewModel.selectedTab.value)
     }
 
     @Test
@@ -154,10 +152,12 @@ class MainViewModelTest {
                     ),
                     ReportSection(MainTab.CPU.titleRes, CpuRowMapper.map(sampleCpuInfo, sampleFrequencies)),
                     ReportSection(MainTab.NETWORK.titleRes, NetworkRowMapper.map(sampleNetworkInfo)),
-                    ReportSection(MainTab.STORAGE.titleRes, StorageMapper.map(sampleStorageVolumes)),
+                    ReportSection(
+                        MainTab.STORAGE.titleRes,
+                        RamRowMapper.map(sampleMemoryInfo) + StorageMapper.map(sampleStorageVolumes),
+                    ),
                     ReportSection(MainTab.BATTERY.titleRes, BatteryRowMapper.map(sampleBatteryInfo, TemperatureUnit.CELSIUS)),
                     ReportSection(MainTab.DISPLAY.titleRes, DisplayRowMapper.map(sampleDisplayInfo, sampleWindowSnapshot)),
-                    ReportSection(MainTab.MEMORY.titleRes, MemoryRowMapper.map(sampleMemoryInfo, sampleStorageInfo)),
                     ReportSection(MainTab.SCREEN_TEST.titleRes, ScreenTestRowMapper.map(null)),
                 ),
             )

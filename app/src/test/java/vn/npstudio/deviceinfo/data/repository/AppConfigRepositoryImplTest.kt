@@ -61,19 +61,18 @@ class AppConfigRepositoryImplTest {
         val repository = AppConfigRepositoryImpl(dataSource)
 
         repository.saveTabs(
-            TabPreferences(order = listOf(TabId.MEMORY, TabId.MEMORY, TabId.DEVICE), hidden = setOf(TabId.DEVICE)),
+            TabPreferences(order = listOf(TabId.DISPLAY, TabId.DISPLAY, TabId.DEVICE), hidden = setOf(TabId.DEVICE)),
         )
 
         val expected = TabPreferences(
             order = listOf(
-                TabId.MEMORY,
+                TabId.DISPLAY,
                 TabId.DEVICE,
                 TabId.SYSTEM,
                 TabId.CPU,
                 TabId.NETWORK,
                 TabId.STORAGE,
                 TabId.BATTERY,
-                TabId.DISPLAY,
                 TabId.SCREEN_TEST,
             ),
             hidden = setOf(TabId.DEVICE),
@@ -81,7 +80,7 @@ class AppConfigRepositoryImplTest {
         assertEquals(expected, repository.tabs.value)
         assertEquals(expected, AppConfigRepositoryImpl(dataSource).tabs.value)
         assertEquals(
-            listOf(TabId.MEMORY, TabId.SYSTEM, TabId.CPU, TabId.NETWORK, TabId.STORAGE, TabId.BATTERY, TabId.DISPLAY, TabId.SCREEN_TEST),
+            listOf(TabId.DISPLAY, TabId.SYSTEM, TabId.CPU, TabId.NETWORK, TabId.STORAGE, TabId.BATTERY, TabId.SCREEN_TEST),
             expected.visible,
         )
     }

@@ -7,7 +7,6 @@
     <string name="tab_network">Mạng</string>
     <string name="tab_battery">Pin</string>
     <string name="tab_display">Màn hình</string>
-    <string name="tab_memory">Bộ nhớ</string>
     <string name="tab_screen_test">Kiểm tra màn hình</string>
 
     <!-- Actions and share report -->
@@ -219,7 +218,6 @@
     <string name="section_screen">Màn hình</string>
     <string name="section_refresh_color">Tần số quét &amp; màu</string>
     <string name="section_window">Cửa sổ</string>
-    <string name="section_storage">Bộ nhớ trong</string>
 
     <!-- Info list rows -->
     <string name="value_permission_required">Cần cấp quyền</string>
@@ -352,8 +350,6 @@
     <string name="label_memory_ram_available">RAM khả dụng</string>
     <string name="label_memory_low_threshold">Ngưỡng bộ nhớ thấp</string>
     <string name="label_memory_low_now">Đang thiếu bộ nhớ</string>
-    <string name="label_memory_storage_total">Tổng bộ nhớ trong</string>
-    <string name="label_memory_storage_free">Bộ nhớ trong còn trống</string>
     <string name="value_bytes">%1$d B</string>
     <string name="value_kilobytes">%1$.2f KB</string>
     <string name="value_megabytes">%1$.2f MB</string>
@@ -427,4 +423,66 @@
     <string name="label_storage_volume">Phân vùng</string>
     <string name="label_storage_type">Loại bộ nhớ</string>
     <string name="label_storage_used">Đã dùng</string>
+    <string name="storage_analysis_title">Phân tích bộ nhớ</string>
+    <string name="storage_analysis_scanned">Đã quét</string>
+    <string name="storage_access_title">Quyền truy cập</string>
+    <string name="storage_access_media_full">Đang quét ảnh, video và âm thanh.</string>
+    <string name="storage_access_media_read_only">Có thể quét nhưng không xoá được file. Hãy cấp quyền bộ nhớ để xoá.</string>
+    <string name="storage_access_media_partial">Chỉ quét ảnh và video bạn đã chọn.</string>
+    <string name="storage_access_media_none">Cho phép truy cập media để quét ảnh, video và âm thanh.</string>
+    <string name="storage_access_media_grant">Cho phép truy cập media</string>
+    <string name="storage_access_folders_hint">Tài liệu, APK và tệp khác chỉ được quét trong các thư mục bạn thêm.</string>
+    <string name="storage_access_add_folder">Thêm thư mục</string>
+    <string name="storage_access_remove_folder">Xoá thư mục</string>
+    <string name="storage_details">Chi tiết</string>
+    <string name="storage_cat_image">Hình ảnh</string>
+    <string name="storage_cat_video">Video</string>
+    <string name="storage_cat_audio">Âm thanh</string>
+    <string name="storage_cat_document">Tài liệu</string>
+    <string name="storage_cat_apk">Apk</string>
+    <string name="storage_cat_other">Khác</string>
+    <string name="storage_redundant_title">Tệp dư thừa</string>
+    <string name="storage_redundant_description">%d mục rỗng, log và tệp tạm</string>
+    <string name="storage_large_title">Tệp lớn</string>
+    <string name="storage_large_description">%d tệp lớn hơn 10 MB</string>
+    <string name="storage_recent_title">Tệp gần đây</string>
+    <string name="storage_recent_description">%d tệp thay đổi trong 7 ngày qua</string>
+    <string name="storage_duplicate_title">Tệp trùng lặp</string>
+    <string name="storage_duplicate_description">%d nhóm tệp giống nhau</string>
+    <string name="storage_redundant_empty_files">Tệp rỗng</string>
+    <string name="storage_redundant_empty_dirs">Thư mục rỗng</string>
+    <string name="storage_redundant_logs">Tệp log</string>
+    <string name="storage_redundant_temps">Tệp tạm</string>
+    <string name="storage_deleted_partial">Đã xoá %1$d, lỗi %2$d</string>
+    <string name="storage_clean_amount">Dọn %1$s</string>
+    <string name="storage_nothing_found">Không tìm thấy gì</string>
+    <string name="storage_sort">Sắp xếp</string>
+    <string name="storage_sort_size">Theo dung lượng</string>
+    <string name="storage_sort_count">Theo số bản sao</string>
+    <string name="storage_clean_confirm_title">Xoá tệp?</string>
+    <plurals name="storage_group_items">
+        <item quantity="other">%d mục</item>
+    </plurals>
+    <plurals name="storage_items_found">
+        <item quantity="other">Tìm thấy %d mục</item>
+    </plurals>
+    <plurals name="storage_deleted">
+        <item quantity="other">Đã xoá %d mục</item>
+    </plurals>
+    <plurals name="storage_clean_confirm">
+        <item quantity="other">%d mục sẽ bị xoá vĩnh viễn.</item>
+    </plurals>
+    <string name="storage_clean_title">Dọn dẹp</string>
+    <string name="storage_clean_found">Rác tìm thấy</string>
+    <string name="storage_clean_cache">Bộ nhớ đệm ứng dụng</string>
+    <string name="storage_clean_empty">Tệp &amp; thư mục rỗng</string>
+    <string name="storage_clean_apk">Tệp APK</string>
+    <string name="storage_clean_cache_hint">Nhấn để xoá trong Thông tin ứng dụng</string>
+    <string name="storage_clean_usage_access">Cho phép truy cập dữ liệu sử dụng</string>
+    <string name="storage_clean_usage_access_hint">Cần để đọc dung lượng bộ nhớ đệm của ứng dụng khác</string>
+    <string name="storage_apk_old">Phiên bản cũ</string>
+    <string name="storage_apk_installed">Đã cài đặt</string>
+    <string name="storage_apk_newer">Phiên bản mới hơn</string>
+    <string name="storage_apk_not_installed">Chưa cài đặt</string>
+    <string name="storage_apk_invalid">Bị lỗi</string>
 </resources>

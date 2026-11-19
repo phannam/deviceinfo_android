@@ -9,7 +9,6 @@
     <string name="tab_network">Network</string>
     <string name="tab_battery">Battery</string>
     <string name="tab_display">Display</string>
-    <string name="tab_memory">Memory</string>
     <string name="tab_screen_test">Screen Test</string>
 
     <!-- Actions and share report -->
@@ -253,7 +252,6 @@
     <string name="section_refresh_color">Refresh rate &amp; color</string>
     <string name="section_window">Window</string>
     <string name="section_ram" translatable="false">RAM</string>
-    <string name="section_storage">Storage</string>
 
     <!-- Info list rows -->
     <string name="value_permission_required">Permission required</string>
@@ -388,8 +386,6 @@
     <string name="label_memory_ram_available">Available RAM</string>
     <string name="label_memory_low_threshold">Low memory threshold</string>
     <string name="label_memory_low_now">Low memory now</string>
-    <string name="label_memory_storage_total">Internal storage total</string>
-    <string name="label_memory_storage_free">Internal storage free</string>
     <string name="value_bytes">%1$d B</string>
     <string name="value_kilobytes">%1$.2f KB</string>
     <string name="value_megabytes">%1$.2f MB</string>
@@ -466,4 +462,73 @@
     <string name="label_storage_volume">Volume</string>
     <string name="label_storage_type">Storage type</string>
     <string name="label_storage_used">Used</string>
+    <string name="storage_analysis_title">Storage analysis</string>
+    <string name="storage_analysis_scanned">Scanned</string>
+    <string name="storage_analysis_root" translatable="false">/storage/emulated/0</string>
+    <string name="value_storage_category" translatable="false">%1$s · %2$.1f%%</string>
+    <string name="storage_access_title">Access</string>
+    <string name="storage_access_media_full">Photos, videos and audio are scanned.</string>
+    <string name="storage_access_media_read_only">Files can be scanned but not deleted. Allow storage access to delete.</string>
+    <string name="storage_access_media_partial">Only the photos and videos you selected are scanned.</string>
+    <string name="storage_access_media_none">Allow media access to scan photos, videos and audio.</string>
+    <string name="storage_access_media_grant">Allow media access</string>
+    <string name="storage_access_folders_hint">Documents, APKs and other files are scanned only in folders you add.</string>
+    <string name="storage_access_add_folder">Add folder</string>
+    <string name="storage_access_remove_folder">Remove folder</string>
+    <string name="storage_details">Details</string>
+    <string name="storage_cat_image">Images</string>
+    <string name="storage_cat_video">Videos</string>
+    <string name="storage_cat_audio">Audios</string>
+    <string name="storage_cat_document">Documents</string>
+    <string name="storage_cat_apk">Apk</string>
+    <string name="storage_cat_other">Others</string>
+    <string name="storage_redundant_title">Redundant files</string>
+    <string name="storage_redundant_description">%d empty, log and temporary items</string>
+    <string name="storage_large_title">Large files</string>
+    <string name="storage_large_description">%d files larger than 10 MB</string>
+    <string name="storage_recent_title">Recent files</string>
+    <string name="storage_recent_description">%d files changed in the last 7 days</string>
+    <string name="storage_duplicate_title">Duplicate files</string>
+    <string name="storage_duplicate_description">%d groups of identical files</string>
+    <string name="storage_redundant_empty_files">Empty files</string>
+    <string name="storage_redundant_empty_dirs">Empty folders</string>
+    <string name="storage_redundant_logs">Log files</string>
+    <string name="storage_redundant_temps">Temporary files</string>
+    <string name="storage_deleted_partial">Deleted %1$d, failed %2$d</string>
+    <string name="storage_clean_amount">Clean %1$s</string>
+    <string name="storage_nothing_found">Nothing found</string>
+    <string name="storage_sort">Sort</string>
+    <string name="storage_sort_size">By size</string>
+    <string name="storage_sort_count">By number of copies</string>
+    <string name="storage_clean_confirm_title">Delete files?</string>
+    <string name="value_storage_file_meta" translatable="false">%1$s · %2$s</string>
+    <plurals name="storage_group_items">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+    <plurals name="storage_items_found">
+        <item quantity="one">%d item found</item>
+        <item quantity="other">%d items found</item>
+    </plurals>
+    <plurals name="storage_deleted">
+        <item quantity="one">Deleted %d item</item>
+        <item quantity="other">Deleted %d items</item>
+    </plurals>
+    <plurals name="storage_clean_confirm">
+        <item quantity="one">%d item will be deleted permanently.</item>
+        <item quantity="other">%d items will be deleted permanently.</item>
+    </plurals>
+    <string name="storage_clean_title">Clean</string>
+    <string name="storage_clean_found">Junk found</string>
+    <string name="storage_clean_cache">Application cache</string>
+    <string name="storage_clean_empty">Empty files &amp; folders</string>
+    <string name="storage_clean_apk">APK files</string>
+    <string name="storage_clean_cache_hint">Tap to clear in App info</string>
+    <string name="storage_clean_usage_access">Allow usage access</string>
+    <string name="storage_clean_usage_access_hint">Needed to read other apps\' cache sizes</string>
+    <string name="storage_apk_old">Old version</string>
+    <string name="storage_apk_installed">Installed</string>
+    <string name="storage_apk_newer">Newer version</string>
+    <string name="storage_apk_not_installed">Not installed</string>
+    <string name="storage_apk_invalid">Damaged</string>
 </resources>

@@ -24,7 +24,7 @@ Packages under `vn.npstudio.deviceinfo`:
 | `common.stateflow` | `LoadingMode` |
 | `common.text` | `UiText` |
 | `di` | `DispatcherModule`, `DataSourceModule`, `RepositoryModule` |
-| `domain.model` | `AppConfig` (+ `DarkMode`, `AppColor`, `TemperatureUnit`), `TabPreferences` (+ `TabId`), `DeviceInfo` (+ `DeviceHardware`, `VendorDetails`, `DeviceIdentifiers`, `TelephonyInfo`, `GuardedValue`, `PhoneType`, `HardwareFeature`, `CodecInfo`, `CodecKind`), `SystemInfo` (+ `AndroidBuild`, `SystemSecurity`, `SelinuxMode`, `RuntimeInfo`, `RegionInfo`, `DrmInfo`), `DisplayInfo` (+ `HdrType`, `WindowSnapshot`), `BatteryInfo` (+ `BatteryStatus`, `PowerSource`, `BatteryHealth`), `CpuInfo` (+ `SocSpec`, `CpuCore`, `CpuCluster`, `CpuCoreFrequency`, `GpuInfo`), `ThermalStatus`, `MemoryInfo`, `StorageInfo`, `ScreenTestResult` (+ `ScreenDefect`) |
+| `domain.model` | `AppConfig` (+ `DarkMode`, `AppColor`, `TemperatureUnit`), `TabPreferences` (+ `TabId`), `DeviceInfo` (+ `DeviceHardware`, `VendorDetails`, `DeviceIdentifiers`, `TelephonyInfo`, `GuardedValue`, `PhoneType`, `HardwareFeature`, `CodecInfo`, `CodecKind`), `SystemInfo` (+ `AndroidBuild`, `SystemSecurity`, `SelinuxMode`, `RuntimeInfo`, `RegionInfo`, `DrmInfo`), `DisplayInfo` (+ `HdrType`, `WindowSnapshot`), `BatteryInfo` (+ `BatteryStatus`, `PowerSource`, `BatteryHealth`), `CpuInfo` (+ `SocSpec`, `CpuCore`, `CpuCluster`, `CpuCoreFrequency`, `GpuInfo`), `ThermalStatus`, `MemoryInfo`, `ScreenTestResult` (+ `ScreenDefect`) |
 | `domain.repository` | `AppConfigRepository`, `DeviceInfoRepository`, `SystemInfoRepository`, `CpuRepository`, `BatteryRepository`, `DisplayRepository`, `MemoryRepository`, `ScreenTestResultRepository` |
 | `data` | `PollingIntervals` (live ticker intervals, provided in `DispatcherModule`) |
 | `data.source` | `AppConfigLocalDataSource(Impl)` (+ `AppConfigKeys`, SharedPreferences), `AppConfigParser`, `BatteryDataSource(Impl)` (+ raw `BatteryBroadcast`, `BatteryProperties`), `BatteryParser`, `BuildInfoDataSource(Impl)`, `CpuInfoDataSource(Impl)`, `GpuDataSource(Impl)` (+ `GlStrings`), `DeviceIdentifierDataSource(Impl)`, `FeatureDataSource(Impl)`, `MediaDataSource(Impl)`, `PlatformDataSource(Impl)`, `RuntimeDataSource(Impl)`, `TelephonyDataSource(Impl)`, `SystemPropertiesParser`, `DisplayDataSource(Impl)`, `MemoryDataSource(Impl)`, `SysFsReader(Impl)`, `CpuSysFsParser`, `SocCatalog`, `CpuPartNames` |
@@ -41,7 +41,6 @@ Packages under `vn.npstudio.deviceinfo`:
 | `feature.battery` | `BatteryFragment`, `BatteryViewModel`, `BatteryRowMapper` |
 | `feature.cpu` | `CpuFragment`, `CpuViewModel`, `CpuRowMapper` |
 | `feature.display` | `DisplayFragment`, `DisplayViewModel`, `DisplayRowMapper` |
-| `feature.memory` | `MemoryFragment`, `MemoryViewModel`, `MemoryRowMapper` |
 | `feature.screentest` | `ScreenTestFragment`, `ScreenTestResultViewModel`, `ScreenTestActivity`, `ScreenTestViewModel`, `ScreenTestUiState`, `ScreenTestUiEffect`, `ScreenTestPattern`, `ScreenTestPatternView`, `ScreenTestRowMapper` |
 
 ## Target Module Structure

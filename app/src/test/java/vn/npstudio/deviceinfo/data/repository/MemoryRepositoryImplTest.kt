@@ -9,7 +9,6 @@ import org.junit.Test
 import vn.npstudio.deviceinfo.data.PollingIntervals
 import vn.npstudio.deviceinfo.testing.FakeMemoryDataSource
 import vn.npstudio.deviceinfo.testing.sampleMemoryInfo
-import vn.npstudio.deviceinfo.testing.sampleStorageInfo
 
 class MemoryRepositoryImplTest {
 
@@ -36,10 +35,5 @@ class MemoryRepositoryImplTest {
             assertEquals(4_000L, testScheduler.currentTime)
             cancelAndIgnoreRemainingEvents()
         }
-    }
-
-    @Test
-    fun getStorageInfo_readsDataSource() = runTest {
-        assertEquals(sampleStorageInfo, createRepository().getStorageInfo())
     }
 }

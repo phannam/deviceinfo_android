@@ -25,4 +25,6 @@
     <dimen name="heroCornerRadius">24dp</dimen>
     <dimen name="storageBarHeight">12dp</dimen>
     <dimen name="storageLegendDotSize">10dp</dimen>
+    <dimen name="storageDonutSize">168dp</dimen>
+    <dimen name="storageThumbSize">48dp</dimen>
 </resources>

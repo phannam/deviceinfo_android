@@ -23,20 +23,19 @@ class AppConfigParserTest {
     @Test
     fun parseTabs_dropsUnknownAndDuplicates_appendsMissingAsVisible() {
         val tabs = AppConfigParser.parseTabs(
-            order = "MEMORY,UNKNOWN,CPU,MEMORY",
-            hidden = "CPU,DISPLAY,UNKNOWN",
+            order = "DISPLAY,MEMORY,CPU,DISPLAY",
+            hidden = "CPU,MEMORY,UNKNOWN",
         )
 
         assertEquals(
             listOf(
-                TabId.MEMORY,
+                TabId.DISPLAY,
                 TabId.CPU,
                 TabId.DEVICE,
                 TabId.SYSTEM,
                 TabId.NETWORK,
                 TabId.STORAGE,
                 TabId.BATTERY,
-                TabId.DISPLAY,
                 TabId.SCREEN_TEST,
             ),
             tabs.order,
@@ -59,12 +58,11 @@ class AppConfigParserTest {
             TabId.CPU,
             TabId.BATTERY,
             TabId.DISPLAY,
-            TabId.MEMORY,
             TabId.SYSTEM,
         )
         val joined = AppConfigParser.joinTabIds(order)
 
-        assertEquals("SCREEN_TEST,DEVICE,CPU,BATTERY,DISPLAY,MEMORY,SYSTEM", joined)
+        assertEquals("SCREEN_TEST,DEVICE,CPU,BATTERY,DISPLAY,SYSTEM", joined)
         assertEquals(order, AppConfigParser.parseTabs(joined, hidden = "").order)
     }
 }

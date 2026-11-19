@@ -6,6 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import vn.npstudio.deviceinfo.R
 import vn.npstudio.deviceinfo.common.text.UiText
+import vn.npstudio.deviceinfo.testing.sampleMemoryInfo
 import vn.npstudio.deviceinfo.testing.sampleStorageVolumes
 
 class StorageMapperTest {
@@ -40,5 +41,20 @@ class StorageMapperTest {
         val fractions = StorageMapper.volume(volume).segments.map { it.fraction }
 
         assertEquals(listOf(0f, 2_000_000_000f / 64_000_000_000f, 62_000_000_000f / 64_000_000_000f), fractions)
+    }
+
+    @Test
+    fun ram_splitsUsedAndAvailable() {
+        val model = StorageMapper.ram(sampleMemoryInfo)!!
+
+        assertEquals(UiText.res(R.string.section_ram), model.title)
+        assertEquals(2, model.segments.size)
+        assertFalse(model.showActions)
+        assertEquals(R.drawable.ic_memory, model.icon)
+    }
+
+    @Test
+    fun ram_unknownTotal_isNull() {
+        assertEquals(null, StorageMapper.ram(sampleMemoryInfo.copy(totalBytes = null)))
     }
 }

@@ -1,5 +1,9 @@
 package vn.npstudio.deviceinfo.testing
 
+import vn.npstudio.deviceinfo.data.source.FileDeleteDataSource
+import vn.npstudio.deviceinfo.domain.model.DeleteResult
+import vn.npstudio.deviceinfo.domain.model.DeleteTarget
+
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.flowOf
@@ -38,7 +42,6 @@ import vn.npstudio.deviceinfo.domain.model.RegionInfo
 import vn.npstudio.deviceinfo.domain.model.RuntimeInfo
 import vn.npstudio.deviceinfo.domain.model.SelinuxMode
 import vn.npstudio.deviceinfo.domain.model.SocSpec
-import vn.npstudio.deviceinfo.domain.model.StorageInfo
 import vn.npstudio.deviceinfo.domain.model.SystemInfo
 import vn.npstudio.deviceinfo.domain.model.SystemSecurity
 import vn.npstudio.deviceinfo.domain.model.TelephonyInfo
@@ -54,6 +57,16 @@ import vn.npstudio.deviceinfo.domain.repository.NetworkRepository
 import vn.npstudio.deviceinfo.domain.repository.StorageRepository
 import vn.npstudio.deviceinfo.domain.model.StorageType
 import vn.npstudio.deviceinfo.domain.model.StorageVolume
+import vn.npstudio.deviceinfo.data.source.DocumentTreeDataSource
+import vn.npstudio.deviceinfo.data.source.FileContentDataSource
+import vn.npstudio.deviceinfo.data.source.MediaStoreFileDataSource
+import vn.npstudio.deviceinfo.data.source.TreeWalk
+import vn.npstudio.deviceinfo.data.source.ApkStatusResolver
+import vn.npstudio.deviceinfo.domain.model.ApkDetails
+import vn.npstudio.deviceinfo.domain.model.FileCategory
+import vn.npstudio.deviceinfo.domain.model.FileSource
+import vn.npstudio.deviceinfo.domain.model.MediaAccess
+import vn.npstudio.deviceinfo.domain.model.ScannedFile
 import vn.npstudio.deviceinfo.domain.model.ConnectionInfo
 import vn.npstudio.deviceinfo.domain.model.LinkDetails
 import vn.npstudio.deviceinfo.domain.model.MobileDetails
@@ -348,26 +361,12 @@ val sampleMemoryInfo = MemoryInfo(
     lowMemory = false,
 )
 
-val sampleStorageInfo = StorageInfo(totalBytes = 64_000_000_000L, freeBytes = 16_000_000_000L)
-
-class FakeMemoryRepository(
-    val ram: Flow<MemoryInfo> = flowOf(sampleMemoryInfo),
-    var storage: StorageInfo = sampleStorageInfo,
-) : MemoryRepository {
-    var storageLoads = 0
-        private set
-
+class FakeMemoryRepository(val ram: Flow<MemoryInfo> = flowOf(sampleMemoryInfo)) : MemoryRepository {
     override fun observeRam(): Flow<MemoryInfo> = ram
-
-    override suspend fun getStorageInfo(): StorageInfo {
-        storageLoads++
-        return storage
-    }
 }
 
 class FakeMemoryDataSource(
     var ram: MemoryInfo = sampleMemoryInfo,
-    var storage: StorageInfo = sampleStorageInfo,
 ) : MemoryDataSource {
     var ramReads = 0
         private set
@@ -376,8 +375,6 @@ class FakeMemoryDataSource(
         ramReads++
         return ram
     }
-
-    override fun readStorage(): StorageInfo = storage
 }
 
 class FakeAppConfigLocalDataSource(
@@ -420,4 +417,56 @@ val sampleStorageVolumes = listOf(
 
 class FakeStorageRepository(var volumes: List<StorageVolume> = sampleStorageVolumes) : StorageRepository {
     override suspend fun getVolumes(): List<StorageVolume> = volumes
+}
+
+fun scannedFile(
+    uri: String,
+    size: Long = 1_000,
+    path: String? = null,
+    category: FileCategory = FileCategory.OTHER,
+    modified: Long = 0,
+    source: FileSource = FileSource.MEDIA_STORE,
+) = ScannedFile(uri, path?.substringAfterLast('/') ?: uri, path, size, modified, null, category, source)
+
+class FakeMediaStoreFileDataSource(var access: MediaAccess, var files: List<ScannedFile>) : MediaStoreFileDataSource {
+    var queries = 0
+        private set
+
+    override fun access(): MediaAccess = access
+
+    override fun queryFiles(): List<ScannedFile> {
+        queries++
+        return files
+    }
+}
+
+class FakeDocumentTreeDataSource(var walks: Map<String, TreeWalk>) : DocumentTreeDataSource {
+    override fun grantedTrees(): List<String> = walks.keys.toList()
+
+    override fun persist(treeUri: String) {
+        walks = walks + (treeUri to TreeWalk(emptyList(), emptyList()))
+    }
+
+    override fun release(treeUri: String) {
+        walks = walks - treeUri
+    }
+
+    override fun walk(treeUri: String): TreeWalk = walks.getValue(treeUri)
+}
+
+class FakeFileContentDataSource(var hashes: Map<String, String> = emptyMap()) : FileContentDataSource {
+    override fun hash(file: ScannedFile): String? = hashes[file.uri]
+
+    override fun readApk(file: ScannedFile): ApkDetails =
+        ApkDetails(file, file.name, null, null, null, ApkStatusResolver.resolve(null, null))
+}
+
+class FakeFileDeleteDataSource(var fail: Set<String> = emptySet()) : FileDeleteDataSource {
+    val requests = mutableListOf<List<DeleteTarget>>()
+
+    override fun delete(targets: List<DeleteTarget>): DeleteResult {
+        requests += targets
+        val (failed, deleted) = targets.map { it.uri }.partition { it in fail }
+        return DeleteResult(deleted.toSet(), failed.toSet())
+    }
 }

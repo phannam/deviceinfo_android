@@ -1,11 +1,14 @@
 package vn.npstudio.deviceinfo.feature.storage
 
 import androidx.annotation.ColorRes
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import vn.npstudio.deviceinfo.R
 import vn.npstudio.deviceinfo.common.text.UiText
 
 data class StorageUiState(
     val loading: Boolean = true,
+    val ram: StorageVolumeUiModel? = null,
     val volumes: List<StorageVolumeUiModel> = emptyList(),
 )
 
@@ -17,6 +20,7 @@ data class StorageVolumeUiModel(
     val summary: UiText,
     val segments: List<StorageSegmentUiModel>,
     val showActions: Boolean,
+    @param:DrawableRes val icon: Int = R.drawable.ic_sd_storage,
 )
 
 /** [fraction] is the segment's share of the volume, 0-1. */

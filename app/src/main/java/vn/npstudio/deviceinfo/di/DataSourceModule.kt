@@ -25,6 +25,16 @@ import vn.npstudio.deviceinfo.data.source.MediaDataSourceImpl
 import vn.npstudio.deviceinfo.data.source.MemoryDataSource
 import vn.npstudio.deviceinfo.data.source.MemoryDataSourceImpl
 import vn.npstudio.deviceinfo.data.source.StorageVolumeDataSource
+import vn.npstudio.deviceinfo.data.source.DocumentTreeDataSource
+import vn.npstudio.deviceinfo.data.source.DocumentTreeDataSourceImpl
+import vn.npstudio.deviceinfo.data.source.FileContentDataSource
+import vn.npstudio.deviceinfo.data.source.FileContentDataSourceImpl
+import vn.npstudio.deviceinfo.data.source.AppCacheDataSource
+import vn.npstudio.deviceinfo.data.source.AppCacheDataSourceImpl
+import vn.npstudio.deviceinfo.data.source.FileDeleteDataSource
+import vn.npstudio.deviceinfo.data.source.FileDeleteDataSourceImpl
+import vn.npstudio.deviceinfo.data.source.MediaStoreFileDataSource
+import vn.npstudio.deviceinfo.data.source.MediaStoreFileDataSourceImpl
 import vn.npstudio.deviceinfo.data.source.StorageVolumeDataSourceImpl
 import vn.npstudio.deviceinfo.data.source.NetworkDataSource
 import vn.npstudio.deviceinfo.data.source.NetworkDataSourceImpl
@@ -61,6 +71,21 @@ abstract class DataSourceModule {
 
     @Binds
     abstract fun bindStorageVolumeDataSource(impl: StorageVolumeDataSourceImpl): StorageVolumeDataSource
+
+    @Binds
+    abstract fun bindMediaStoreFileDataSource(impl: MediaStoreFileDataSourceImpl): MediaStoreFileDataSource
+
+    @Binds
+    abstract fun bindDocumentTreeDataSource(impl: DocumentTreeDataSourceImpl): DocumentTreeDataSource
+
+    @Binds
+    abstract fun bindFileContentDataSource(impl: FileContentDataSourceImpl): FileContentDataSource
+
+    @Binds
+    abstract fun bindFileDeleteDataSource(impl: FileDeleteDataSourceImpl): FileDeleteDataSource
+
+    @Binds
+    abstract fun bindAppCacheDataSource(impl: AppCacheDataSourceImpl): AppCacheDataSource
 
     @Binds
     abstract fun bindDeviceIdentifierDataSource(impl: DeviceIdentifierDataSourceImpl): DeviceIdentifierDataSource

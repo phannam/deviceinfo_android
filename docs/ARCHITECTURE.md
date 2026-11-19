@@ -27,6 +27,19 @@ Compose is not part of the target architecture.
   minus the `/data` `StatFs` size. Removable volumes come from `getExternalFilesDirs`. The UFS/eMMC chip is a
   best-effort `/sys/block` probe. Re-read on resume. Clean / Analyze open system storage settings until their
   screens land. No storage permission is needed.
+- Storage scan (`StorageScanRepository`, singleton, shared by Analyze/Clean): MediaStore `Files` (needs
+  `READ_MEDIA_*` on 33+, `READ_EXTERNAL_STORAGE` on 32 and lower; Android 11+ lists only media) plus a recursive
+  walk of folders granted with `ACTION_OPEN_DOCUMENT_TREE` (persisted grants are the list). No
+  `MANAGE_EXTERNAL_STORAGE`, no `QUERY_ALL_PACKAGES`: a launcher `<queries>` makes launcher apps visible for APK
+  status. Duplicates group by size then SHA-256; APKs are parsed with `getPackageArchiveInfo` (content URIs copied
+  to cache first).
+  Duplicate groups are cached per scan and shrink on delete. Deletion (`FileDeleteDataSource`): SAF documents via
+  `DocumentsContract.deleteDocument`; MediaStore files via `MediaStore.createDeleteRequest` consent on 30+, direct
+  delete on 29 and lower (`WRITE_EXTERNAL_STORAGE` maxSdk 29 + `requestLegacyExternalStorage`).
+  `StorageAnalysisActivity` (category donut, access card, findings) opens `StorageDetailActivity` per finding;
+  finding rules live in the pure `StorageAnalyzer`.
+  `StorageCleanActivity` groups Application cache (`AppCacheRepository`, needs Usage Access; read-only, tap opens
+  App info), Empty files & folders, and APKs (old/installed pre-checked) via the pure `CleanListBuilder`.
 - Network tab: hero (transport, SSID/operator, VPN, dBm), traffic since boot (`TrafficStats`), connection/link
   properties, Wi-Fi details and features, mobile data, and per-SIM cards (`READ_PHONE_STATE`); polled every 2 s by
   `NetworkRepositoryImpl`. SSID/BSSID stay hidden without location permission.
@@ -77,12 +90,11 @@ ScreenTestActivity -> ScreenTestViewModel  pattern index, 2 s hint timer,
                       dialog answers; Save -> ScreenTestResultRepository.save()
 ScreenTestResultRepository  @Singleton in-memory StateFlow<ScreenTestResult?>
 
-MemoryFragment  onResume -> MemoryViewModel.onResumed()
-  -> MemoryViewModel   combine(observeRam(), resumes.map { getStorageInfo() })
+StorageFragment (RAM card first, then volumes; there is no Memory tab)
+  -> StorageViewModel  combine(observeRam(), resumes.map { getVolumes() })
   -> MemoryRepository  observeRam() (2 s ticker, distinctUntilChanged, flowOn IO)
-                       + getStorageInfo() (suspend, IO)
-  -> MemoryDataSource  (ActivityManager, StorageStatsManager)
-  -> MemoryRowMapper (pure)
+  -> MemoryDataSource  (ActivityManager)
+  -> StorageMapper.ram / RamRowMapper (pure; RamRowMapper feeds the share report)
 
 DisplayFragment  doOnLayout -> WindowSnapshotReader (androidx.window, root insets)
   -> DisplayViewModel.onWindowMeasured(snapshot)

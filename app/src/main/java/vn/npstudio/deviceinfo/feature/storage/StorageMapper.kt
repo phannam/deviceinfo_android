@@ -2,6 +2,7 @@ package vn.npstudio.deviceinfo.feature.storage
 
 import vn.npstudio.deviceinfo.R
 import vn.npstudio.deviceinfo.common.text.UiText
+import vn.npstudio.deviceinfo.domain.model.MemoryInfo
 import vn.npstudio.deviceinfo.domain.model.StorageType
 import vn.npstudio.deviceinfo.domain.model.StorageVolume
 import vn.npstudio.deviceinfo.ui.format.ValueFormatter
@@ -26,6 +27,30 @@ object StorageMapper {
             ),
             segments = segments(volume),
             showActions = volume.primary,
+        )
+    }
+
+    /** RAM as a card like a volume: used vs available. Null when the total is unknown. */
+    fun ram(ram: MemoryInfo): StorageVolumeUiModel? {
+        val total = ram.totalBytes?.takeIf { it > 0 } ?: return null
+        val available = (ram.availableBytes ?: return null).coerceIn(0, total)
+        val used = total - available
+        return StorageVolumeUiModel(
+            title = UiText.res(R.string.section_ram),
+            type = null,
+            usedPercent = percent(used, total),
+            summary = UiText.res(
+                R.string.value_storage_summary,
+                ValueFormatter.bytes(used),
+                ValueFormatter.bytes(total),
+                ValueFormatter.bytes(available),
+            ),
+            segments = listOf(
+                segment(R.string.storage_segment_used, R.color.storage_segment_apps, used, total),
+                segment(R.string.storage_segment_free, R.color.storage_segment_free, available, total),
+            ),
+            showActions = false,
+            icon = R.drawable.ic_memory,
         )
     }
 

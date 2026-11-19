@@ -7,9 +7,3 @@ data class MemoryInfo(
     val lowMemoryThresholdBytes: Long?,
     val lowMemory: Boolean?,
 )
-
-/** Internal (primary) storage volume from `StorageStatsManager`. Null means unavailable. */
-data class StorageInfo(
-    val totalBytes: Long?,
-    val freeBytes: Long?,
-)
