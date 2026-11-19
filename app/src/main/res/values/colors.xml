@@ -28,4 +28,8 @@
     <color name="neutral_surface_bright">#FFFFFF</color>
     <color name="neutral_inverse_surface">#2F3133</color>
     <color name="neutral_inverse_on_surface">#F0F1F2</color>
+    <!-- Storage bar segments. -->
+    <color name="storage_segment_apps">#28A6B3</color>
+    <color name="storage_segment_system">#F2A541</color>
+    <color name="storage_segment_free">#D5D9DC</color>
 </resources>

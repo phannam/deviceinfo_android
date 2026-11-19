@@ -51,6 +51,9 @@ import vn.npstudio.deviceinfo.domain.repository.DeviceInfoRepository
 import vn.npstudio.deviceinfo.domain.repository.DisplayRepository
 import vn.npstudio.deviceinfo.domain.repository.MemoryRepository
 import vn.npstudio.deviceinfo.domain.repository.NetworkRepository
+import vn.npstudio.deviceinfo.domain.repository.StorageRepository
+import vn.npstudio.deviceinfo.domain.model.StorageType
+import vn.npstudio.deviceinfo.domain.model.StorageVolume
 import vn.npstudio.deviceinfo.domain.model.ConnectionInfo
 import vn.npstudio.deviceinfo.domain.model.LinkDetails
 import vn.npstudio.deviceinfo.domain.model.MobileDetails
@@ -408,4 +411,13 @@ val sampleNetworkInfo = NetworkInfo(
 
 class FakeNetworkRepository(val flow: Flow<NetworkInfo> = flowOf(sampleNetworkInfo)) : NetworkRepository {
     override fun observe(): Flow<NetworkInfo> = flow
+}
+
+val sampleStorageVolumes = listOf(
+    StorageVolume(null, primary = true, totalBytes = 64_000_000_000L, freeBytes = 40_000_000_000L, systemBytes = 4_000_000_000L, type = StorageType.UFS),
+    StorageVolume("SD card", primary = false, totalBytes = 32_000_000_000L, freeBytes = 8_000_000_000L, systemBytes = null, type = null),
+)
+
+class FakeStorageRepository(var volumes: List<StorageVolume> = sampleStorageVolumes) : StorageRepository {
+    override suspend fun getVolumes(): List<StorageVolume> = volumes
 }

@@ -24,6 +24,8 @@ import vn.npstudio.deviceinfo.data.source.MediaDataSource
 import vn.npstudio.deviceinfo.data.source.MediaDataSourceImpl
 import vn.npstudio.deviceinfo.data.source.MemoryDataSource
 import vn.npstudio.deviceinfo.data.source.MemoryDataSourceImpl
+import vn.npstudio.deviceinfo.data.source.StorageVolumeDataSource
+import vn.npstudio.deviceinfo.data.source.StorageVolumeDataSourceImpl
 import vn.npstudio.deviceinfo.data.source.NetworkDataSource
 import vn.npstudio.deviceinfo.data.source.NetworkDataSourceImpl
 import vn.npstudio.deviceinfo.data.source.PlatformDataSource
@@ -56,6 +58,9 @@ abstract class DataSourceModule {
 
     @Binds
     abstract fun bindMemoryDataSource(impl: MemoryDataSourceImpl): MemoryDataSource
+
+    @Binds
+    abstract fun bindStorageVolumeDataSource(impl: StorageVolumeDataSourceImpl): StorageVolumeDataSource
 
     @Binds
     abstract fun bindDeviceIdentifierDataSource(impl: DeviceIdentifierDataSourceImpl): DeviceIdentifierDataSource

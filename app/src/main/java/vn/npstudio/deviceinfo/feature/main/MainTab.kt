@@ -9,6 +9,7 @@ enum class MainTab(@param:StringRes val titleRes: Int, val id: TabId) {
     SYSTEM(R.string.tab_system, TabId.SYSTEM),
     CPU(R.string.tab_cpu, TabId.CPU),
     NETWORK(R.string.tab_network, TabId.NETWORK),
+    STORAGE(R.string.tab_storage, TabId.STORAGE),
     BATTERY(R.string.tab_battery, TabId.BATTERY),
     DISPLAY(R.string.tab_display, TabId.DISPLAY),
     MEMORY(R.string.tab_memory, TabId.MEMORY),

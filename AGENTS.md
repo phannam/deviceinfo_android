@@ -38,7 +38,7 @@ Current state (specs 001 `docs/requirements/001-device-diagnostics.md` and
 - Single `:app` module, 100% Kotlin. AGP 9.4.1, Gradle 9.9.1, Kotlin DSL,
   version catalog, namespace `vn.npstudio.deviceinfo`.
 - Strict MVVM with Hilt (KSP), coroutines, `StateFlow`, ViewBinding.
-- `MainActivity` hosts Device, System, CPU, Network, Battery, Display, Memory, and Screen Test tabs with Material `TabLayout` +
+- `MainActivity` hosts Device, System, CPU, Network, Storage, Battery, Display, Memory, and Screen Test tabs with Material `TabLayout` +
   `ViewPager2`; lists use `RecyclerView` + `ListAdapter`. Users can hide and reorder tabs in the Tab Manager.
 - Strings in English (`values/`) and Vietnamese (`values-vi/`).
 - Spec 003: Device details (identifiers, telephony, features, codecs),

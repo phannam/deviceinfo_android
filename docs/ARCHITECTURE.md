@@ -22,6 +22,11 @@ Compose is not part of the target architecture.
   features list), kernel and runtime, status (uptime ticking every second,
   boot count, language, time zone), and Widevine DRM (`MediaDrm`). Build
   properties come from `getprop` (parsed by `SystemPropertiesParser`).
+- Storage tab (`StorageFragment`, custom cards, not `InfoListFragment`): one card per volume with used %, a
+  segmented bar (Apps & data / System & reserved / Free) and legend. System & reserved = `StorageStatsManager` total
+  minus the `/data` `StatFs` size. Removable volumes come from `getExternalFilesDirs`. The UFS/eMMC chip is a
+  best-effort `/sys/block` probe. Re-read on resume. Clean / Analyze open system storage settings until their
+  screens land. No storage permission is needed.
 - Network tab: hero (transport, SSID/operator, VPN, dBm), traffic since boot (`TrafficStats`), connection/link
   properties, Wi-Fi details and features, mobile data, and per-SIM cards (`READ_PHONE_STATE`); polled every 2 s by
   `NetworkRepositoryImpl`. SSID/BSSID stay hidden without location permission.
@@ -44,7 +49,7 @@ Compose is not part of the target architecture.
 - Screen Test tab: starts `ScreenTestActivity` (immersive, full brightness,
   cutout area covered) that draws 9 patterns with `ScreenTestPatternView`;
   the answers are kept in memory by `ScreenTestResultRepository`.
-- Shares a plain-text report (Device + System + CPU + Network + Battery + Display + Memory + Screen Test sections) through
+- Shares a plain-text report (Device + System + CPU + Network + Storage + Battery + Display + Memory + Screen Test sections) through
   the system share sheet.
 
 **Pattern: strict MVVM with Hilt**

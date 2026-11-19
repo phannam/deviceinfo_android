@@ -414,4 +414,17 @@
     <string name="color_orange">Cam</string>
     <string name="color_deep_orange">Cam đậm</string>
     <string name="color_blue_grey">Xám xanh</string>
+    <string name="tab_storage">Lưu trữ</string>
+    <string name="storage_internal">Bộ nhớ trong</string>
+    <string name="storage_removable">Bộ nhớ rời</string>
+    <string name="storage_segment_apps">Ứng dụng &amp; dữ liệu</string>
+    <string name="storage_segment_system">Hệ thống &amp; dự trữ</string>
+    <string name="storage_segment_used">Đã dùng</string>
+    <string name="storage_segment_free">Trống</string>
+    <string name="storage_action_clean">Dọn dẹp</string>
+    <string name="storage_action_analyze">Phân tích</string>
+    <string name="value_storage_summary">%1$s / %2$s, Còn trống: %3$s</string>
+    <string name="label_storage_volume">Phân vùng</string>
+    <string name="label_storage_type">Loại bộ nhớ</string>
+    <string name="label_storage_used">Đã dùng</string>
 </resources>

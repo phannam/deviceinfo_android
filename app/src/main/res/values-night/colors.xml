@@ -28,4 +28,7 @@
     <color name="neutral_surface_bright">#353A3D</color>
     <color name="neutral_inverse_surface">#E3E4E6</color>
     <color name="neutral_inverse_on_surface">#2F3133</color>
+    <color name="storage_segment_apps">#31C7D6</color>
+    <color name="storage_segment_system">#F5B961</color>
+    <color name="storage_segment_free">#4A4F53</color>
 </resources>

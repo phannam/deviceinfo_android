@@ -453,4 +453,17 @@
     <string name="color_orange">Orange</string>
     <string name="color_deep_orange">Deep orange</string>
     <string name="color_blue_grey">Blue grey</string>
+    <string name="tab_storage">Storage</string>
+    <string name="storage_internal">Internal storage</string>
+    <string name="storage_removable">Removable storage</string>
+    <string name="storage_segment_apps">Apps &amp; data</string>
+    <string name="storage_segment_system">System &amp; reserved</string>
+    <string name="storage_segment_used">Used</string>
+    <string name="storage_segment_free">Free</string>
+    <string name="storage_action_clean">Clean</string>
+    <string name="storage_action_analyze">Analyze</string>
+    <string name="value_storage_summary">%1$s / %2$s, Available: %3$s</string>
+    <string name="label_storage_volume">Volume</string>
+    <string name="label_storage_type">Storage type</string>
+    <string name="label_storage_used">Used</string>
 </resources>

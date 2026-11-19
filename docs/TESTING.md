@@ -76,7 +76,7 @@
   - `feature/main/MainViewModelTest`: selected tab restored from
     `SavedStateHandle`; `visibleTabs` follows the tab settings; the selected
     tab is kept if visible, otherwise the first visible tab; the report
-    ignores the tab settings; share effect contains Device, System, CPU, Network, Battery, Display, Memory, and Screen Test (Not tested) sections; the Battery section uses the selected temperature unit.
+    ignores the tab settings; share effect contains Device, System, CPU, Network, Storage, Battery, Display, Memory, and Screen Test (Not tested) sections; the Battery section uses the selected temperature unit.
   - Shared helpers in `testing/`: `MainDispatcherRule`
     (`StandardTestDispatcher`), sample models, fake repositories and data sources, and
     `byLabel()` for row lookups (`rows[UiText.res(R.string.label_x)]`).

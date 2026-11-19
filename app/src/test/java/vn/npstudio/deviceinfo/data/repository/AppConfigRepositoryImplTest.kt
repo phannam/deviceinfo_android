@@ -71,6 +71,7 @@ class AppConfigRepositoryImplTest {
                 TabId.SYSTEM,
                 TabId.CPU,
                 TabId.NETWORK,
+                TabId.STORAGE,
                 TabId.BATTERY,
                 TabId.DISPLAY,
                 TabId.SCREEN_TEST,
@@ -80,7 +81,7 @@ class AppConfigRepositoryImplTest {
         assertEquals(expected, repository.tabs.value)
         assertEquals(expected, AppConfigRepositoryImpl(dataSource).tabs.value)
         assertEquals(
-            listOf(TabId.MEMORY, TabId.SYSTEM, TabId.CPU, TabId.NETWORK, TabId.BATTERY, TabId.DISPLAY, TabId.SCREEN_TEST),
+            listOf(TabId.MEMORY, TabId.SYSTEM, TabId.CPU, TabId.NETWORK, TabId.STORAGE, TabId.BATTERY, TabId.DISPLAY, TabId.SCREEN_TEST),
             expected.visible,
         )
     }
