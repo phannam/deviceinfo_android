@@ -8,7 +8,10 @@ import vn.npstudio.deviceinfo.data.source.BatteryBroadcast
 import vn.npstudio.deviceinfo.data.source.BatteryDataSource
 import vn.npstudio.deviceinfo.data.source.BatteryProperties
 import vn.npstudio.deviceinfo.data.source.CpuInfoDataSource
+import vn.npstudio.deviceinfo.data.source.GlStrings
+import vn.npstudio.deviceinfo.data.source.GpuDataSource
 import vn.npstudio.deviceinfo.data.source.MemoryDataSource
+import vn.npstudio.deviceinfo.data.source.PlatformDataSource
 import vn.npstudio.deviceinfo.data.source.SysFsReader
 import vn.npstudio.deviceinfo.domain.model.BatteryHealth
 import vn.npstudio.deviceinfo.domain.model.BatteryInfo
@@ -17,6 +20,7 @@ import vn.npstudio.deviceinfo.domain.model.CpuCluster
 import vn.npstudio.deviceinfo.domain.model.CpuCore
 import vn.npstudio.deviceinfo.domain.model.CpuCoreFrequency
 import vn.npstudio.deviceinfo.domain.model.CpuInfo
+import vn.npstudio.deviceinfo.domain.model.GpuInfo
 import vn.npstudio.deviceinfo.domain.model.AndroidBuild
 import vn.npstudio.deviceinfo.domain.model.CodecInfo
 import vn.npstudio.deviceinfo.domain.model.CodecKind
@@ -33,6 +37,7 @@ import vn.npstudio.deviceinfo.domain.model.PowerSource
 import vn.npstudio.deviceinfo.domain.model.RegionInfo
 import vn.npstudio.deviceinfo.domain.model.RuntimeInfo
 import vn.npstudio.deviceinfo.domain.model.SelinuxMode
+import vn.npstudio.deviceinfo.domain.model.SocSpec
 import vn.npstudio.deviceinfo.domain.model.StorageInfo
 import vn.npstudio.deviceinfo.domain.model.SystemInfo
 import vn.npstudio.deviceinfo.domain.model.SystemSecurity
@@ -45,6 +50,17 @@ import vn.npstudio.deviceinfo.domain.repository.CpuRepository
 import vn.npstudio.deviceinfo.domain.repository.DeviceInfoRepository
 import vn.npstudio.deviceinfo.domain.repository.DisplayRepository
 import vn.npstudio.deviceinfo.domain.repository.MemoryRepository
+import vn.npstudio.deviceinfo.domain.repository.NetworkRepository
+import vn.npstudio.deviceinfo.domain.model.ConnectionInfo
+import vn.npstudio.deviceinfo.domain.model.LinkDetails
+import vn.npstudio.deviceinfo.domain.model.MobileDetails
+import vn.npstudio.deviceinfo.domain.model.NetworkInfo
+import vn.npstudio.deviceinfo.domain.model.NetworkTransport
+import vn.npstudio.deviceinfo.domain.model.SimCard
+import vn.npstudio.deviceinfo.domain.model.TrafficSnapshot
+import vn.npstudio.deviceinfo.domain.model.WifiDetails
+import vn.npstudio.deviceinfo.domain.model.WifiFeature
+import vn.npstudio.deviceinfo.domain.model.WifiStandard
 import vn.npstudio.deviceinfo.domain.repository.SystemInfoRepository
 
 val sampleDeviceInfo = DeviceInfo(
@@ -185,14 +201,28 @@ class FakeDisplayRepository(var info: DisplayInfo = sampleDisplayInfo) : Display
 val sampleCpuInfo = CpuInfo(
     socManufacturer = null,
     socModel = "Qualcomm Technologies, Inc MSM8998",
+    soc = SocSpec("Qualcomm Snapdragon 835", "Kryo 280", 10),
+    processorName = "AArch64 Processor rev 1 (aarch64)",
+    kernelArchitecture = "aarch64",
+    is64Bit = true,
+    cpuHardware = "Qualcomm Technologies, Inc MSM8998",
     supportedAbis = listOf("arm64-v8a", "armeabi-v7a", "armeabi"),
     cores = (0..7).map { id ->
         if (id < 4) CpuCore(id, 300_000L, 1_900_800L) else CpuCore(id, 300_000L, 2_361_600L)
     },
-    clusters = listOf(CpuCluster(4, 1_900_800L), CpuCluster(4, 2_361_600L)),
+    clusters = listOf(CpuCluster(4, 1_900_800L, 300_000L), CpuCluster(4, 2_361_600L, 300_000L)),
     governors = listOf("schedutil"),
     thermalStatus = null,
     thermalHeadroom = null,
+    procCpuInfo = "processor\t: 0\nHardware\t: Qualcomm Technologies, Inc MSM8998",
+    gpu = GpuInfo(
+        renderer = "Adreno (TM) 540",
+        vendor = "Qualcomm",
+        glVersion = "OpenGL ES 3.2 V@415.0",
+        glEsVersion = "3.2",
+        glExtensions = listOf("GL_EXT_debug_marker", "GL_OES_EGL_image"),
+        vulkanVersion = "1.1.0",
+    ),
 )
 
 val sampleFrequencies = (0..7).map { CpuCoreFrequency(it, if (it == 7) null else 1_100_400L) }
@@ -214,15 +244,39 @@ class FakeCpuInfoDataSource(
     var socManufacturer: String? = null,
     var socModel: String? = null,
     var hardware: String? = "qcom",
+    var board: String? = null,
     var processors: Int = 8,
 ) : CpuInfoDataSource {
     override fun socManufacturer() = socManufacturer
     override fun socModel() = socModel
     override fun hardware() = hardware
+    override fun board() = board
+    override fun is64Bit() = true
+    override fun kernelArchitecture() = "aarch64"
     override fun supportedAbis() = listOf("arm64-v8a")
     override fun availableProcessors() = processors
     override fun thermalStatus(): ThermalStatus? = ThermalStatus.NONE
     override fun thermalHeadroom(): Float? = null
+}
+
+class FakeGpuDataSource(
+    var glStrings: GlStrings? = null,
+    var glEsVersion: String? = null,
+    var vulkanVersion: Int? = null,
+) : GpuDataSource {
+    override fun glStrings() = glStrings
+    override fun glEsVersion() = glEsVersion
+    override fun vulkanVersion() = vulkanVersion
+}
+
+class FakePlatformDataSource(
+    var properties: Map<String, String> = emptyMap(),
+    var selinux: SelinuxMode? = SelinuxMode.ENFORCING,
+    var su: Boolean = false,
+) : PlatformDataSource {
+    override fun systemProperties() = properties
+    override fun selinuxMode() = selinux
+    override fun suBinaryFound() = su
 }
 
 val sampleBatteryInfo = BatteryInfo(
@@ -331,4 +385,27 @@ class FakeAppConfigLocalDataSource(
     override fun putString(key: String, value: String) {
         values[key] = value
     }
+}
+
+val sampleNetworkInfo = NetworkInfo(
+    connection = ConnectionInfo(NetworkTransport.WIFI, vpn = false, validated = true, metered = false, downstreamKbps = 50_000, upstreamKbps = 20_000),
+    link = LinkDetails("wlan0", listOf("192.168.1.10"), emptyList(), "192.168.1.1", listOf("8.8.8.8"), null, null, 1500),
+    wifi = WifiDetails(
+        enabled = true,
+        connected = true,
+        ssid = "Home",
+        bssid = "aa:bb:cc:dd:ee:ff",
+        rssiDbm = -55,
+        linkSpeedMbps = 433,
+        frequencyMhz = 5180,
+        standard = WifiStandard.AC,
+        features = mapOf(WifiFeature.BAND_5GHZ to true, WifiFeature.WIFI_6 to false),
+    ),
+    mobile = MobileDetails(false, dataEnabled = true, roaming = false, signalDbm = -95, telephony = sampleDeviceInfo.telephony),
+    sims = GuardedValue.Available(listOf(SimCard(0, "Viettel", "Viettel", "vn", "452", "04", false))),
+    traffic = TrafficSnapshot(4_000_000L, 1_000_000L, 1_000_000L, 250_000L),
+)
+
+class FakeNetworkRepository(val flow: Flow<NetworkInfo> = flowOf(sampleNetworkInfo)) : NetworkRepository {
+    override fun observe(): Flow<NetworkInfo> = flow
 }

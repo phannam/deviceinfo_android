@@ -14,9 +14,11 @@ No network models exist. The only persisted data is the app configuration
 | `DisplayInfo` | `domain/model/DisplayInfo.kt` | `widthPx`/`heightPx: Int?` from the default display mode (physical), `densityDpi: Int`, `density`, `xdpi`, `ydpi`, `fontScale: Float`, `refreshRateHz: Float?`, `supportedRefreshRatesHz` (native resolution, ascending), `hdrTypes: List<HdrType>?` (empty = none, null = unknown), `wideColorGamut: Boolean?` |
 | `HdrType` | `domain/model/DisplayInfo.kt` | `DOLBY_VISION`, `HDR10`, `HLG`, `HDR10_PLUS` |
 | `WindowSnapshot` | `domain/model/DisplayInfo.kt` | Activity window `widthPx`/`heightPx`, `hasCutout: Boolean?`; measured by the UI, never by data sources |
-| `CpuInfo` | `domain/model/CpuInfo.kt` | `socManufacturer`/`socModel: String?`, `supportedAbis`, `cores: List<CpuCore>`, `clusters: List<CpuCluster>` (by max freq, ascending), `governors`, `thermalStatus: ThermalStatus?`, `thermalHeadroom: Float?` |
-| `CpuCore` | `domain/model/CpuInfo.kt` | `id`, `minFreqKhz`/`maxFreqKhz: Long?` |
-| `CpuCluster` | `domain/model/CpuInfo.kt` | `coreCount`, `maxFreqKhz` |
+| `CpuInfo` | `domain/model/CpuInfo.kt` | `socManufacturer`/`socModel: String?`, `soc: SocSpec?`, `processorName`, `kernelArchitecture`, `is64Bit`, `cpuHardware` (cpuinfo `Hardware`), `supportedAbis`, `cores: List<CpuCore>`, `clusters: List<CpuCluster>` (by max freq, ascending), `governors`, `thermalStatus: ThermalStatus?`, `thermalHeadroom: Float?`, `procCpuInfo: String?`, `gpu: GpuInfo` |
+| `SocSpec` | `domain/model/CpuInfo.kt` | Catalog entry: `name`, `cpuName?`, `processNm: Int?` |
+| `CpuCore` | `domain/model/CpuInfo.kt` | `id`, `minFreqKhz`/`maxFreqKhz: Long?`, `coreName?` (for example `Cortex-A55`) |
+| `CpuCluster` | `domain/model/CpuInfo.kt` | `coreCount`, `maxFreqKhz`, `minFreqKhz?`, `coreName?` (distinct names joined with ` / `) |
+| `GpuInfo` | `domain/model/CpuInfo.kt` | `renderer`, `vendor`, `glVersion`, `glEsVersion`, `glExtensions`, `vulkanVersion` (`1.1.0`), `chip`, `maxFreqKhz`; all optional |
 | `CpuCoreFrequency` | `domain/model/CpuInfo.kt` | `coreId`, `currentKhz: Long?` (null = offline or unreadable) |
 | `ThermalStatus` | `domain/model/ThermalStatus.kt` | Enum mirroring `PowerManager.THERMAL_STATUS_*` |
 | `BatteryInfo` | `domain/model/BatteryInfo.kt` | `levelPercent`, `status: BatteryStatus`, `powerSource: PowerSource?`, `health: BatteryHealth`, `temperatureTenthsCelsius`, `voltageMillivolts`, `technology`, `present`, `cycleCount` (API 34+), `currentNowMicroamps`/`currentAverageMicroamps` (signed µA), `chargeCounterMicroampHours`, `chargeTimeRemainingMillis`, `powerSaveMode`; all nullable except enums |
@@ -31,7 +33,7 @@ No network models exist. The only persisted data is the app configuration
 | `InfoListItem` | `ui/list/InfoListItem.kt` | `Hero`, `Header`, `Row`, `Features` adapter items with stable `key` and `RowPosition` |
 | `ScreenTestResult` | `domain/model/ScreenTestResult.kt` | `defects: Set<ScreenDefect>` (`DEAD_OR_STUCK_PIXELS`, `LINES_OR_BANDING`, `BURN_IN_OR_DISCOLORATION`); null in the repository means not tested |
 | `ScreenTestUiState` | `feature/screentest/ScreenTestUiState.kt` | `pattern`, `hintVisible`, `askingResult`, `defects`; `position`/`total` for the hint |
-| `MainTab` | `feature/main/MainTab.kt` | Enum `DEVICE`, `SYSTEM`, `CPU`, `BATTERY`, `DISPLAY`, `MEMORY`, `SCREEN_TEST` with `@StringRes titleRes` and `id: TabId`; `MainTab.of(TabId)` |
+| `MainTab` | `feature/main/MainTab.kt` | Enum `DEVICE`, `SYSTEM`, `CPU`, `NETWORK`, `BATTERY`, `DISPLAY`, `MEMORY`, `SCREEN_TEST` with `@StringRes titleRes` and `id: TabId`; `MainTab.of(TabId)` |
 | `TabManagerItem` | `feature/tabmanager/TabManagerUiState.kt` | `id: TabId`, `@StringRes title`, `visible`, `toggleEnabled` (false for the last visible tab) |
 | `ReportSection` | `feature/main/ReportSection.kt` | `@StringRes title`, `rows` |
 | `MainUiEffect.Share` | `feature/main/MainUiEffect.kt` | `sections: List<ReportSection>` |

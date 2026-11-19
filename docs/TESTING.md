@@ -7,8 +7,13 @@
     fallback, MHz/GHz frequency, hours/minutes, refresh rate Hz, decimal byte units, unavailable values.
   - `data/source/CpuSysFsParserTest`: CPU lists (`0-7`, `0-3,4-7`, bad
     input), kHz files (text, blank, missing), `/proc/cpuinfo` with and without
-    `Hardware`.
-  - `data/repository/CpuRepositoryImplTest`: cluster grouping, core and SoC
+    `Hardware`, processor name, per-core implementer/part, key/value entries,
+    Vulkan version decoding.
+  - `data/source/SocCatalogTest`, `data/source/CpuPartNamesTest`: SoC lookup
+    (aliases, `universal`/MediaTek prefixes, first match wins), core names.
+  - `data/repository/CpuRepositoryImplTest`: cluster grouping with min and core
+    names, SoC from `ro.board.platform`, GPU from GL/Vulkan/kgsl/gpusysfs
+    (`FakeGpuDataSource`, `FakePlatformDataSource`), core and SoC
     fallbacks, offline cores, 1 s polling (virtual time), unreadable sysfs
     emits an empty list and completes. Uses `FakeSysFsReader`.
   - `data/source/BatteryParserTest`: level percent, µA unsupported values
@@ -45,8 +50,9 @@
     Save stores checked defects, Discard stores nothing.
   - `feature/screentest/ScreenTestRowMapperTest`, `ScreenTestResultViewModelTest`:
     Not tested vs Yes/No rows; tab follows the saved result.
-  - `feature/cpu/CpuRowMapperTest`, `feature/cpu/CpuViewModelTest`: CPU rows,
-    per-core progress and Offline, notice row, live updates.
+  - `feature/cpu/CpuRowMapperTest`, `feature/cpu/CpuViewModelTest`: hero,
+    Processor rows (cluster lines, core architecture, hidden rows), GPU rows and
+    lists, per-core progress and Offline, notice row, live updates.
   - `feature/device/DeviceRowMapperTest`: section order, guarded values
     (permission action, Restricted), feature chips, codec list entries,
     identifiers excluded from the report.
@@ -70,7 +76,7 @@
   - `feature/main/MainViewModelTest`: selected tab restored from
     `SavedStateHandle`; `visibleTabs` follows the tab settings; the selected
     tab is kept if visible, otherwise the first visible tab; the report
-    ignores the tab settings; share effect contains Device, System, CPU, Battery, Display, Memory, and Screen Test (Not tested) sections; the Battery section uses the selected temperature unit.
+    ignores the tab settings; share effect contains Device, System, CPU, Network, Battery, Display, Memory, and Screen Test (Not tested) sections; the Battery section uses the selected temperature unit.
   - Shared helpers in `testing/`: `MainDispatcherRule`
     (`StandardTestDispatcher`), sample models, fake repositories and data sources, and
     `byLabel()` for row lookups (`rows[UiText.res(R.string.label_x)]`).

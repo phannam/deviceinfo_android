@@ -180,7 +180,7 @@ object DeviceRowMapper {
     }
 
     @StringRes
-    private fun phoneTypeRes(type: PhoneType): Int = when (type) {
+    fun phoneTypeRes(type: PhoneType): Int = when (type) {
         PhoneType.NONE -> R.string.value_phone_type_none
         PhoneType.GSM -> R.string.value_phone_type_gsm
         PhoneType.CDMA -> R.string.value_phone_type_cdma

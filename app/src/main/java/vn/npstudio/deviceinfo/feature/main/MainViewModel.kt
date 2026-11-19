@@ -21,6 +21,7 @@ import vn.npstudio.deviceinfo.domain.repository.CpuRepository
 import vn.npstudio.deviceinfo.domain.repository.DeviceInfoRepository
 import vn.npstudio.deviceinfo.domain.repository.DisplayRepository
 import vn.npstudio.deviceinfo.domain.repository.MemoryRepository
+import vn.npstudio.deviceinfo.domain.repository.NetworkRepository
 import vn.npstudio.deviceinfo.domain.repository.ScreenTestResultRepository
 import vn.npstudio.deviceinfo.domain.repository.SystemInfoRepository
 import vn.npstudio.deviceinfo.feature.battery.BatteryRowMapper
@@ -28,6 +29,7 @@ import vn.npstudio.deviceinfo.feature.cpu.CpuRowMapper
 import vn.npstudio.deviceinfo.feature.device.DeviceRowMapper
 import vn.npstudio.deviceinfo.feature.display.DisplayRowMapper
 import vn.npstudio.deviceinfo.feature.memory.MemoryRowMapper
+import vn.npstudio.deviceinfo.feature.network.NetworkRowMapper
 import vn.npstudio.deviceinfo.feature.screentest.ScreenTestRowMapper
 import vn.npstudio.deviceinfo.feature.system.SystemRowMapper
 import vn.npstudio.deviceinfo.ui.list.reportRows
@@ -44,6 +46,7 @@ class MainViewModel @Inject constructor(
     private val batteryRepository: BatteryRepository,
     private val displayRepository: DisplayRepository,
     private val memoryRepository: MemoryRepository,
+    private val networkRepository: NetworkRepository,
     private val screenTestResultRepository: ScreenTestResultRepository,
     private val appConfigRepository: AppConfigRepository,
 ) : ViewModel() {
@@ -83,6 +86,7 @@ class MainViewModel @Inject constructor(
                     MainTab.CPU.titleRes,
                     CpuRowMapper.map(cpuRepository.getCpuInfo(), cpuRepository.observeFrequencies().first()),
                 ),
+                ReportSection(MainTab.NETWORK.titleRes, NetworkRowMapper.map(networkRepository.observe().first())),
                 ReportSection(
                     MainTab.BATTERY.titleRes,
                     BatteryRowMapper.map(

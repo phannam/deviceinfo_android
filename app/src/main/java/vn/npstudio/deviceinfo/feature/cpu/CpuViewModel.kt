@@ -22,9 +22,10 @@ class CpuViewModel @Inject constructor(
     // Polling runs only while subscribed; it stops 5 s after the tab leaves RESUMED.
     val uiState: StateFlow<InfoListUiState> = flow {
         val info = repository.getCpuInfo()
+        val hero = CpuRowMapper.hero(info)
         emitAll(
             repository.observeFrequencies().map { frequencies ->
-                InfoListUiState(LoadingMode.IDLE, CpuRowMapper.sections(info, frequencies))
+                InfoListUiState(LoadingMode.IDLE, CpuRowMapper.sections(info, frequencies), hero)
             },
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), InfoListUiState())

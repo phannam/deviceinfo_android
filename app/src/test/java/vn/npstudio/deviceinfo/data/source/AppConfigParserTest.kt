@@ -33,6 +33,7 @@ class AppConfigParserTest {
                 TabId.CPU,
                 TabId.DEVICE,
                 TabId.SYSTEM,
+                TabId.NETWORK,
                 TabId.BATTERY,
                 TabId.DISPLAY,
                 TabId.SCREEN_TEST,

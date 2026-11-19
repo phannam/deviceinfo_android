@@ -24,6 +24,9 @@ import vn.npstudio.deviceinfo.testing.FakeCpuRepository
 import vn.npstudio.deviceinfo.testing.FakeDeviceInfoRepository
 import vn.npstudio.deviceinfo.testing.FakeDisplayRepository
 import vn.npstudio.deviceinfo.testing.FakeMemoryRepository
+import vn.npstudio.deviceinfo.testing.FakeNetworkRepository
+import vn.npstudio.deviceinfo.testing.sampleNetworkInfo
+import vn.npstudio.deviceinfo.feature.network.NetworkRowMapper
 import vn.npstudio.deviceinfo.testing.FakeSystemInfoRepository
 import vn.npstudio.deviceinfo.testing.MainDispatcherRule
 import vn.npstudio.deviceinfo.testing.sampleBatteryInfo
@@ -56,6 +59,7 @@ class MainViewModelTest {
             FakeBatteryRepository(),
             FakeDisplayRepository(),
             FakeMemoryRepository(),
+            FakeNetworkRepository(),
             ScreenTestResultRepositoryImpl(),
             config,
         )
@@ -81,6 +85,7 @@ class MainViewModelTest {
                     MainTab.MEMORY,
                     MainTab.DISPLAY,
                     MainTab.BATTERY,
+                    MainTab.NETWORK,
                     MainTab.SYSTEM,
                     MainTab.DEVICE,
                 ),
@@ -143,6 +148,7 @@ class MainViewModelTest {
                         ).reportRows(),
                     ),
                     ReportSection(MainTab.CPU.titleRes, CpuRowMapper.map(sampleCpuInfo, sampleFrequencies)),
+                    ReportSection(MainTab.NETWORK.titleRes, NetworkRowMapper.map(sampleNetworkInfo)),
                     ReportSection(MainTab.BATTERY.titleRes, BatteryRowMapper.map(sampleBatteryInfo, TemperatureUnit.CELSIUS)),
                     ReportSection(MainTab.DISPLAY.titleRes, DisplayRowMapper.map(sampleDisplayInfo, sampleWindowSnapshot)),
                     ReportSection(MainTab.MEMORY.titleRes, MemoryRowMapper.map(sampleMemoryInfo, sampleStorageInfo)),

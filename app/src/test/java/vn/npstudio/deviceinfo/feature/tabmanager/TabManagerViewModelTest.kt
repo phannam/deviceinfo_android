@@ -44,6 +44,7 @@ class TabManagerViewModelTest {
                     TabId.SYSTEM,
                     TabId.CPU,
                     TabId.DEVICE,
+                    TabId.NETWORK,
                     TabId.BATTERY,
                     TabId.DISPLAY,
                     TabId.MEMORY,

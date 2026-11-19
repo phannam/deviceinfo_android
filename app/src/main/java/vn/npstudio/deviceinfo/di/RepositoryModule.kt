@@ -10,6 +10,7 @@ import vn.npstudio.deviceinfo.data.repository.CpuRepositoryImpl
 import vn.npstudio.deviceinfo.data.repository.DeviceInfoRepositoryImpl
 import vn.npstudio.deviceinfo.data.repository.DisplayRepositoryImpl
 import vn.npstudio.deviceinfo.data.repository.MemoryRepositoryImpl
+import vn.npstudio.deviceinfo.data.repository.NetworkRepositoryImpl
 import vn.npstudio.deviceinfo.data.repository.ScreenTestResultRepositoryImpl
 import vn.npstudio.deviceinfo.data.repository.SystemInfoRepositoryImpl
 import vn.npstudio.deviceinfo.domain.repository.AppConfigRepository
@@ -18,6 +19,7 @@ import vn.npstudio.deviceinfo.domain.repository.CpuRepository
 import vn.npstudio.deviceinfo.domain.repository.DeviceInfoRepository
 import vn.npstudio.deviceinfo.domain.repository.DisplayRepository
 import vn.npstudio.deviceinfo.domain.repository.MemoryRepository
+import vn.npstudio.deviceinfo.domain.repository.NetworkRepository
 import vn.npstudio.deviceinfo.domain.repository.ScreenTestResultRepository
 import vn.npstudio.deviceinfo.domain.repository.SystemInfoRepository
 
@@ -39,6 +41,9 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun bindBatteryRepository(impl: BatteryRepositoryImpl): BatteryRepository
+
+    @Binds
+    abstract fun bindNetworkRepository(impl: NetworkRepositoryImpl): NetworkRepository
 
     @Binds
     abstract fun bindMemoryRepository(impl: MemoryRepositoryImpl): MemoryRepository

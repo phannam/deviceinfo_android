@@ -30,6 +30,7 @@ class CpuViewModelTest {
             val loaded = awaitItem()
             assertEquals(LoadingMode.IDLE, loaded.loadingMode)
             assertEquals(CpuRowMapper.map(sampleCpuInfo, first), loaded.rows)
+            assertEquals(CpuRowMapper.hero(sampleCpuInfo), loaded.hero)
 
             val second = listOf(CpuCoreFrequency(0, 1_900_800L))
             frequencies.emit(second)

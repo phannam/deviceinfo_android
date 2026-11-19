@@ -16,8 +16,9 @@ The app lets users:
 - View display information (physical resolution, app window size, density,
   dpi, estimated size, refresh rates, HDR, wide color gamut, font scale,
   cutout).
-- View CPU information (SoC, ABIs, clusters, governor, thermal status) and
-  live per-core frequencies.
+- View CPU information (SoC, processor, core names, clusters, ABIs, governor,
+  thermal status), GPU information (OpenGL ES, Vulkan, extensions), and live
+  per-core frequencies.
 - View live battery information (level, status, power source, health,
   temperature, voltage, current, charge counter, estimated capacity).
 - View RAM (total, available, low-memory threshold) refreshed every 2 s and
@@ -37,7 +38,7 @@ Current state (specs 001 `docs/requirements/001-device-diagnostics.md` and
 - Single `:app` module, 100% Kotlin. AGP 9.4.1, Gradle 9.9.1, Kotlin DSL,
   version catalog, namespace `vn.npstudio.deviceinfo`.
 - Strict MVVM with Hilt (KSP), coroutines, `StateFlow`, ViewBinding.
-- `MainActivity` hosts Device, System, CPU, Battery, Display, Memory, and Screen Test tabs with Material `TabLayout` +
+- `MainActivity` hosts Device, System, CPU, Network, Battery, Display, Memory, and Screen Test tabs with Material `TabLayout` +
   `ViewPager2`; lists use `RecyclerView` + `ListAdapter`. Users can hide and reorder tabs in the Tab Manager.
 - Strings in English (`values/`) and Vietnamese (`values-vi/`).
 - Spec 003: Device details (identifiers, telephony, features, codecs),

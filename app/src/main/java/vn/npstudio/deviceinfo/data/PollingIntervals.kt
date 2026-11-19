@@ -6,4 +6,5 @@ data class PollingIntervals(
     val batteryPropertiesMillis: Long = 2_000L,
     val memoryMillis: Long = 2_000L,
     val uptimeMillis: Long = 1_000L,
+    val networkMillis: Long = 2_000L,
 )

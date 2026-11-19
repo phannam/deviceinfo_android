@@ -48,4 +48,44 @@ class CpuSysFsParserTest {
         assertNull(CpuSysFsParser.parseHardware("Hardware\t:"))
         assertNull(CpuSysFsParser.parseHardware(null))
     }
+
+    @Test
+    fun parseProcessorName_readsProcessorOrModelNameButNotCoreIndex() {
+        assertEquals(
+            "AArch64 Processor rev 1 (aarch64)",
+            CpuSysFsParser.parseProcessorName("Processor\t: AArch64 Processor rev 1 (aarch64)\nprocessor\t: 0"),
+        )
+        assertEquals("ARMv8 Processor", CpuSysFsParser.parseProcessorName("processor\t: 0\nmodel name\t: ARMv8 Processor"))
+        assertNull(CpuSysFsParser.parseProcessorName("processor\t: 0\nBogoMIPS\t: 38.40"))
+    }
+
+    @Test
+    fun parseCoreParts_mapsEachProcessorBlock() {
+        val cpuinfo = """
+            processor	: 0
+            CPU implementer	: 0x41
+            CPU part	: 0xd05
+
+            processor	: 4
+            CPU implementer	: 0x41
+            CPU part	: 0xd41
+        """.trimIndent()
+
+        assertEquals(mapOf(0 to (0x41 to 0xd05), 4 to (0x41 to 0xd41)), CpuSysFsParser.parseCoreParts(cpuinfo))
+        assertEquals(emptyMap<Int, Pair<Int, Int>>(), CpuSysFsParser.parseCoreParts(null))
+    }
+
+    @Test
+    fun parseEntries_skipsBlankAndMalformedLines() {
+        assertEquals(
+            listOf("processor" to "0", "Features" to "fp asimd"),
+            CpuSysFsParser.parseEntries("processor\t: 0\n\nno colon\n : orphan\nFeatures\t: fp asimd"),
+        )
+    }
+
+    @Test
+    fun vulkanVersion_decodesPackedVersion() {
+        assertEquals("1.3.231", CpuSysFsParser.vulkanVersion((1 shl 22) or (3 shl 12) or 231))
+        assertNull(CpuSysFsParser.vulkanVersion(0))
+    }
 }

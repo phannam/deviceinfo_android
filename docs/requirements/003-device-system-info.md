@@ -78,6 +78,21 @@ updates, dynamic partitions, Treble, VNDK, system features list), Kernel &
 runtime, Status (uptime ticking every second, boot count, language, time
 zone), DRM (Widevine; hidden when unavailable).
 
+### 5.3 CPU tab
+
+- Hero: SoC name, core count, and the overall min-max frequency.
+- Processor: SoC (from `SocCatalog`, best effort), manufacturer, SoC model,
+  processor name with 64/32-bit, core architecture (catalog or decoded
+  `CPU implementer`/`CPU part` via `CpuPartNames`), fabrication (nm), one
+  frequency line per cluster, cores, ABIs, CPU hardware (only when it differs
+  from the SoC model), governor, thermal rows, and "Core details" and
+  "/proc/cpuinfo" lists.
+- GPU: renderer, vendor, and GL driver from an offscreen EGL pbuffer context;
+  OpenGL ES version from `ActivityManager`; Vulkan from the
+  `android.hardware.vulkan.version` feature; chip and max clock from kgsl
+  (Adreno) or gpusysfs (Samsung Mali) sysfs when readable; extensions list.
+- Cores: unchanged live per-core frequency.
+
 ## 6. Share Report
 
 - Adds a System section after Device.

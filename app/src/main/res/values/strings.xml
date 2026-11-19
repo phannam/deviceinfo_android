@@ -6,6 +6,7 @@
     <string name="tab_device">Device</string>
     <string name="tab_system">System</string>
     <string name="tab_cpu">CPU</string>
+    <string name="tab_network">Network</string>
     <string name="tab_battery">Battery</string>
     <string name="tab_display">Display</string>
     <string name="tab_memory">Memory</string>
@@ -166,6 +167,86 @@
     <string name="section_drm">DRM (Widevine)</string>
     <string name="section_processor">Processor</string>
     <string name="section_cores">Cores</string>
+    <string name="section_traffic">Traffic since boot</string>
+    <string name="section_connection">Connection</string>
+    <string name="section_wifi">Wi‑Fi</string>
+    <string name="section_mobile_data">Mobile data</string>
+    <string name="section_sim_cards">SIM cards</string>
+    <string name="section_sim_n">SIM %1$d</string>
+    <string name="label_traffic_non_mobile">Wi‑Fi &amp; other</string>
+    <string name="label_traffic_mobile">Mobile data</string>
+    <string name="label_traffic_total">Total traffic</string>
+    <string name="label_net_status">Status</string>
+    <string name="label_net_type">Active network</string>
+    <string name="label_net_vpn">VPN</string>
+    <string name="label_net_metered">Metered</string>
+    <string name="label_net_bandwidth">Estimated bandwidth</string>
+    <string name="label_net_interface">Interface</string>
+    <string name="label_net_ipv4">IPv4 address</string>
+    <string name="label_net_ipv6">IPv6 address</string>
+    <string name="label_net_gateway">Gateway</string>
+    <string name="label_net_dns">DNS servers</string>
+    <string name="label_net_private_dns">Private DNS</string>
+    <string name="label_net_domains">Search domains</string>
+    <string name="label_net_mtu" translatable="false">MTU</string>
+    <string name="label_wifi_status">Status</string>
+    <string name="label_wifi_ssid" translatable="false">SSID</string>
+    <string name="label_wifi_bssid" translatable="false">BSSID</string>
+    <string name="label_wifi_signal">Signal strength</string>
+    <string name="label_wifi_link_speed">Link speed</string>
+    <string name="label_wifi_frequency">Frequency</string>
+    <string name="label_wifi_channel">Channel</string>
+    <string name="label_wifi_standard">Standard</string>
+    <string name="label_mobile_status">Status</string>
+    <string name="label_mobile_data">Mobile data</string>
+    <string name="label_mobile_multi_sim">Multi SIM</string>
+    <string name="label_mobile_roaming">Roaming</string>
+    <string name="label_mobile_signal">Signal strength</string>
+    <string name="label_sim_info">SIM information</string>
+    <string name="label_sim_carrier">Carrier</string>
+    <string name="label_sim_display_name">Display name</string>
+    <string name="label_sim_country">Country</string>
+    <string name="label_sim_mcc_mnc" translatable="false">MCC / MNC</string>
+    <string name="value_connected">Connected</string>
+    <string name="value_connected_no_internet">Connected, no internet</string>
+    <string name="value_not_connected">Not connected</string>
+    <string name="value_wifi_off">Turned off</string>
+    <string name="value_vpn" translatable="false">VPN</string>
+    <string name="value_transport_wifi">Wi‑Fi</string>
+    <string name="value_transport_cellular">Mobile data</string>
+    <string name="value_transport_ethernet">Ethernet</string>
+    <string name="value_transport_bluetooth">Bluetooth tethering</string>
+    <string name="value_transport_other">Other</string>
+    <string name="value_dbm">%1$d dBm</string>
+    <string name="value_mbps">%1$d Mbps</string>
+    <string name="value_kbps">%1$d kbps</string>
+    <string name="value_link_speed_tx_rx">%1$d Mbps (Tx %2$d / Rx %3$d)</string>
+    <string name="value_wifi_frequency">%1$d MHz · %2$s GHz</string>
+    <string name="value_bandwidth">↓ %1$s   ↑ %2$s</string>
+    <string name="value_traffic_share">%1$s · %2$s\n↓ %3$s   ↑ %4$s</string>
+    <string name="value_traffic_total">%1$s\n↓ %2$s   ↑ %3$s</string>
+    <string name="value_ssid_hidden">Hidden (needs location access)</string>
+    <string name="value_no_sim">No SIM card</string>
+    <string name="value_wifi_standard_legacy" translatable="false">802.11a/b/g</string>
+    <string name="value_wifi_standard_n" translatable="false">Wi‑Fi 4 (802.11n)</string>
+    <string name="value_wifi_standard_ac" translatable="false">Wi‑Fi 5 (802.11ac)</string>
+    <string name="value_wifi_standard_ax" translatable="false">Wi‑Fi 6 (802.11ax)</string>
+    <string name="value_wifi_standard_ad" translatable="false">WiGig (802.11ad)</string>
+    <string name="value_wifi_standard_be" translatable="false">Wi‑Fi 7 (802.11be)</string>
+    <string name="feature_wifi_5ghz">5 GHz band</string>
+    <string name="feature_wifi_6ghz">6 GHz band</string>
+    <string name="feature_wifi_60ghz">60 GHz band</string>
+    <string name="feature_wifi_6" translatable="false">Wi‑Fi 6</string>
+    <string name="feature_wifi_7" translatable="false">Wi‑Fi 7</string>
+    <string name="feature_wifi_p2p">Wi‑Fi Direct</string>
+    <string name="feature_wifi_aware">Wi‑Fi Aware</string>
+    <string name="feature_wifi_rtt">Wi‑Fi RTT</string>
+    <string name="feature_wifi_passpoint" translatable="false">Passpoint</string>
+    <string name="feature_wifi_wpa3" translatable="false">WPA3</string>
+    <string name="feature_wifi_enhanced_open">Enhanced Open</string>
+    <string name="feature_wifi_sta_ap">Wi‑Fi + hotspot at once</string>
+    <string name="feature_wifi_tdls" translatable="false">TDLS</string>
+    <string name="section_gpu">GPU</string>
     <string name="section_battery_status">Status</string>
     <string name="section_electrical">Electrical</string>
     <string name="section_screen">Screen</string>
@@ -201,11 +282,31 @@
     <string name="value_dpi_decimal">%1$.1f dpi</string>
     <string name="value_scale">%1$.2f×</string>
 
+    <string name="label_cpu_soc">SoC</string>
+    <string name="label_cpu_processor">Processor</string>
+    <string name="label_cpu_core_architecture">Core architecture</string>
+    <string name="label_cpu_process">Fabrication</string>
+    <string name="label_cpu_frequency">Frequency</string>
+    <string name="label_cpu_hardware">CPU hardware</string>
+    <string name="label_cpu_core_details">Core details</string>
+    <string name="label_cpu_proc_cpuinfo" translatable="false">/proc/cpuinfo</string>
+    <string name="label_gpu_renderer">Renderer</string>
+    <string name="label_gpu_vendor">Vendor</string>
+    <string name="label_gpu_chip">GPU chip</string>
+    <string name="label_gpu_max_frequency">Max frequency</string>
+    <string name="label_gpu_opengl_es">OpenGL ES</string>
+    <string name="label_gpu_driver">GL driver version</string>
+    <string name="label_gpu_vulkan">Vulkan</string>
+    <string name="label_gpu_extensions">OpenGL extensions</string>
+    <string name="hero_cpu_cores">Cores: %1$d</string>
+    <string name="value_64_bit">64-bit</string>
+    <string name="value_32_bit">32-bit</string>
+    <string name="value_process_nm">%1$d nm</string>
+    <string name="value_frequency_range">%1$s – %2$s</string>
     <string name="label_cpu_soc_manufacturer">SoC manufacturer</string>
     <string name="label_cpu_soc_model">SoC model</string>
     <string name="label_cpu_abis">Supported ABIs</string>
     <string name="label_cpu_cores">Cores</string>
-    <string name="label_cpu_clusters">Clusters</string>
     <string name="label_cpu_governor">Governor</string>
     <string name="label_cpu_thermal_status">Thermal status</string>
     <string name="label_cpu_thermal_headroom">Thermal headroom (10 s)</string>

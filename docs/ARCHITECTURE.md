@@ -22,10 +22,15 @@ Compose is not part of the target architecture.
   features list), kernel and runtime, status (uptime ticking every second,
   boot count, language, time zone), and Widevine DRM (`MediaDrm`). Build
   properties come from `getprop` (parsed by `SystemPropertiesParser`).
-- CPU tab: SoC, ABIs, core count, clusters, governor, thermal status and
-  headroom from `Build`, `PowerManager`, `/proc/cpuinfo`, and
-  `/sys/devices/system/cpu`; per-core current frequency polled every second
-  while the tab is visible.
+- Network tab: hero (transport, SSID/operator, VPN, dBm), traffic since boot (`TrafficStats`), connection/link
+  properties, Wi-Fi details and features, mobile data, and per-SIM cards (`READ_PHONE_STATE`); polled every 2 s by
+  `NetworkRepositoryImpl`. SSID/BSSID stay hidden without location permission.
+- CPU tab: hero, SoC (best-effort `SocCatalog` lookup), processor, core names
+  (`CpuPartNames`), clusters, ABIs, governor, thermal status and headroom from
+  `Build`, `PowerManager`, `getprop`, `/proc/cpuinfo`, and
+  `/sys/devices/system/cpu`; a GPU section from an offscreen EGL context,
+  the Vulkan feature version, and kgsl/gpusysfs; per-core current frequency
+  polled every second while the tab is visible.
 - Battery tab: sticky `ACTION_BATTERY_CHANGED` extras (live receiver),
   `BatteryManager` properties and `PowerManager.isPowerSaveMode` polled every
   2 s while the tab is visible.
@@ -39,7 +44,7 @@ Compose is not part of the target architecture.
 - Screen Test tab: starts `ScreenTestActivity` (immersive, full brightness,
   cutout area covered) that draws 9 patterns with `ScreenTestPatternView`;
   the answers are kept in memory by `ScreenTestResultRepository`.
-- Shares a plain-text report (Device + System + CPU + Battery + Display + Memory + Screen Test sections) through
+- Shares a plain-text report (Device + System + CPU + Network + Battery + Display + Memory + Screen Test sections) through
   the system share sheet.
 
 **Pattern: strict MVVM with Hilt**
@@ -49,8 +54,9 @@ CpuFragment
   -> CpuViewModel   flow { getCpuInfo(); emitAll(observeFrequencies().map(rows)) }
   -> CpuRepository  getCpuInfo() (suspend) + observeFrequencies() (1 s ticker,
                     flowOn IO; emits [] and completes when unreadable)
-  -> CpuInfoDataSource (Build, PowerManager) + SysFsReader (/proc, /sys)
-  -> CpuSysFsParser (pure) and CpuRowMapper (pure)
+  -> CpuInfoDataSource (Build, PowerManager) + GpuDataSource (EGL, Vulkan)
+     + PlatformDataSource (getprop) + SysFsReader (/proc, /sys)
+  -> CpuSysFsParser, SocCatalog, CpuPartNames, CpuRowMapper (all pure)
 
 BatteryFragment
   -> BatteryViewModel   observe().map(rows)
@@ -168,7 +174,7 @@ MainActivity share menu
   functions (static data) or `Flow` (live data).
 - Data sources: platform-only, no product rules, never throw for missing
   values (return null instead).
-- Live tabs (CPU, Battery, Memory) collect at `Lifecycle.State.RESUMED` and use
+- Live tabs (CPU, Network, Battery, Memory) collect at `Lifecycle.State.RESUMED` and use
   `stateIn(WhileSubscribed(5000))` so polling and receivers stop when the tab
   is not visible.
 - Async: `viewModelScope` plus an injected dispatcher; no work in

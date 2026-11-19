@@ -13,6 +13,9 @@ interface CpuInfoDataSource {
     fun socModel(): String?
     fun hardware(): String?
     fun supportedAbis(): List<String>
+    fun is64Bit(): Boolean
+    fun kernelArchitecture(): String?
+    fun board(): String?
     fun availableProcessors(): Int
     fun thermalStatus(): ThermalStatus?
     fun thermalHeadroom(): Float?
@@ -33,6 +36,12 @@ class CpuInfoDataSourceImpl @Inject constructor(
     override fun hardware(): String? = Build.HARDWARE.orNullIfUnknown()
 
     override fun supportedAbis(): List<String> = Build.SUPPORTED_ABIS.toList()
+
+    override fun is64Bit(): Boolean = Build.SUPPORTED_64_BIT_ABIS.isNotEmpty()
+
+    override fun kernelArchitecture(): String? = System.getProperty("os.arch").orNullIfUnknown()
+
+    override fun board(): String? = Build.BOARD.orNullIfUnknown()
 
     override fun availableProcessors(): Int = Runtime.getRuntime().availableProcessors()
 

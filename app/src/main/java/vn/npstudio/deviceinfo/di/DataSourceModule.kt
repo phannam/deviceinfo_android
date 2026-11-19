@@ -18,10 +18,14 @@ import vn.npstudio.deviceinfo.data.source.DisplayDataSource
 import vn.npstudio.deviceinfo.data.source.DisplayDataSourceImpl
 import vn.npstudio.deviceinfo.data.source.FeatureDataSource
 import vn.npstudio.deviceinfo.data.source.FeatureDataSourceImpl
+import vn.npstudio.deviceinfo.data.source.GpuDataSource
+import vn.npstudio.deviceinfo.data.source.GpuDataSourceImpl
 import vn.npstudio.deviceinfo.data.source.MediaDataSource
 import vn.npstudio.deviceinfo.data.source.MediaDataSourceImpl
 import vn.npstudio.deviceinfo.data.source.MemoryDataSource
 import vn.npstudio.deviceinfo.data.source.MemoryDataSourceImpl
+import vn.npstudio.deviceinfo.data.source.NetworkDataSource
+import vn.npstudio.deviceinfo.data.source.NetworkDataSourceImpl
 import vn.npstudio.deviceinfo.data.source.PlatformDataSource
 import vn.npstudio.deviceinfo.data.source.PlatformDataSourceImpl
 import vn.npstudio.deviceinfo.data.source.RuntimeDataSource
@@ -64,6 +68,12 @@ abstract class DataSourceModule {
 
     @Binds
     abstract fun bindMediaDataSource(impl: MediaDataSourceImpl): MediaDataSource
+
+    @Binds
+    abstract fun bindGpuDataSource(impl: GpuDataSourceImpl): GpuDataSource
+
+    @Binds
+    abstract fun bindNetworkDataSource(impl: NetworkDataSourceImpl): NetworkDataSource
 
     @Binds
     abstract fun bindPlatformDataSource(impl: PlatformDataSourceImpl): PlatformDataSource
