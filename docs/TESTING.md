@@ -69,10 +69,12 @@
   - `ui/list/InfoListItemTest`: flattening sections into hero / chart / header /
     row / feature items, empty sections skipped, `reportRows()`.
   - `feature/display/DisplayRowMapperTest`: resolution and window rows,
-    density bucket, estimated diagonal, refresh rates, HDR ordering and None,
-    unavailable values (including no window snapshot).
-  - `feature/display/DisplayViewModelTest`: waits for the window snapshot;
-    an equal snapshot still reloads display values.
+    density bucket, estimated diagonal, ppi, resolution class, aspect ratio,
+    screen timeout (minutes, seconds, never), HDR luminance hidden without HDR,
+    hero and its fallbacks, refresh rates, HDR ordering and None, unavailable
+    values (including no window snapshot).
+  - `feature/display/DisplayViewModelTest`: waits for the window snapshot, then
+    sections and hero; an equal snapshot still reloads display values.
   - `feature/device/DeviceViewModelTest`: `INITIAL` then loaded sections
     (Turbine); reload on resume only when the phone permission changed.
   - `feature/main/ShareReportRendererTest`: header and section layout with a

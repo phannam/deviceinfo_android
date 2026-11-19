@@ -131,6 +131,7 @@ val sampleDeviceInfo = DeviceInfo(
 )
 
 val sampleDisplayInfo = DisplayInfo(
+    name = "Built-in Screen",
     widthPx = 1440,
     heightPx = 2960,
     densityDpi = 560,
@@ -138,10 +139,14 @@ val sampleDisplayInfo = DisplayInfo(
     xdpi = 521.0f,
     ydpi = 520.5f,
     fontScale = 1.0f,
+    smallestWidthDp = 411,
     refreshRateHz = 60.000004f,
     supportedRefreshRatesHz = listOf(60.000004f),
     hdrTypes = listOf(HdrType.HDR10),
     wideColorGamut = true,
+    hdrMaxLuminanceNits = 540f,
+    adaptiveBrightness = true,
+    screenTimeoutMillis = 300_000L,
 )
 
 val sampleWindowSnapshot = WindowSnapshot(widthPx = 1440, heightPx = 2960, hasCutout = false)

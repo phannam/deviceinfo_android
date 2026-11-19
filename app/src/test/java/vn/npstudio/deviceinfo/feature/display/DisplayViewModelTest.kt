@@ -26,7 +26,8 @@ class DisplayViewModelTest {
             viewModel.onWindowMeasured(sampleWindowSnapshot)
             val loaded = awaitItem()
             assertEquals(LoadingMode.IDLE, loaded.loadingMode)
-            assertEquals(DisplayRowMapper.map(sampleDisplayInfo, sampleWindowSnapshot), loaded.rows)
+            assertEquals(DisplayRowMapper.sections(sampleDisplayInfo, sampleWindowSnapshot), loaded.sections)
+            assertEquals(DisplayRowMapper.hero(sampleDisplayInfo), loaded.hero)
         }
     }
 
@@ -44,8 +45,8 @@ class DisplayViewModelTest {
             viewModel.onWindowMeasured(sampleWindowSnapshot)
 
             assertEquals(
-                DisplayRowMapper.map(repository.info, sampleWindowSnapshot),
-                awaitItem().rows,
+                DisplayRowMapper.sections(repository.info, sampleWindowSnapshot),
+                awaitItem().sections,
             )
             assertEquals(2, repository.loadCount)
         }

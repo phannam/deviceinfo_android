@@ -23,7 +23,14 @@ class DisplayViewModel @Inject constructor(
     private val windowSnapshots = MutableSharedFlow<WindowSnapshot>(replay = 1)
 
     val uiState: StateFlow<InfoListUiState> = windowSnapshots
-        .map { window -> InfoListUiState(LoadingMode.IDLE, DisplayRowMapper.sections(repository.getDisplayInfo(), window)) }
+        .map { window ->
+            val info = repository.getDisplayInfo()
+            InfoListUiState(
+                loadingMode = LoadingMode.IDLE,
+                sections = DisplayRowMapper.sections(info, window),
+                hero = DisplayRowMapper.hero(info),
+            )
+        }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), InfoListUiState())
 
     fun onWindowMeasured(window: WindowSnapshot) {

@@ -60,10 +60,14 @@ Compose is not part of the target architecture.
   properties and `PowerManager.isPowerSaveMode` polled every 2 s while the tab is visible, plus design
   capacity from the hidden `PowerProfile` (reflection) and a sysfs `cycle_count` fallback before API 34.
   `BatteryParser` scales mA readings to µA and fixes the current sign from the status.
-- Display tab: physical resolution, refresh rate and supported rates, HDR
-  types, wide color gamut (display mode / `Display`), density bucket, dpi,
-  estimated size, font scale, plus app window size and cutout from a
-  `WindowSnapshot` measured by the UI.
+- Display tab: hero (display name, resolution, ppi, size, refresh rate, HDR,
+  resolution class), then Screen (resolution, class, aspect ratio, estimated
+  size, ppi, cutout), Refresh & color (rates, HDR types, HDR peak luminance
+  from the deprecated `HdrCapabilities`, wide color gamut), Brightness &
+  timeout (`Settings.System` brightness mode and screen-off timeout, no
+  permission needed), Density (dpi bucket, xdpi/ydpi with dp, logical and
+  scaled density, font scale, smallest width) and Window (app window size from
+  a `WindowSnapshot` measured by the UI).
 - Memory tab: `ActivityManager.MemoryInfo` polled every 2 s while visible;
   internal storage from `StorageStatsManager` (default volume) on each
   resume.
@@ -107,7 +111,7 @@ StorageFragment (RAM card first, then volumes; there is no Memory tab)
 
 DisplayFragment  doOnLayout -> WindowSnapshotReader (androidx.window, root insets)
   -> DisplayViewModel.onWindowMeasured(snapshot)
-       SharedFlow(replay 1).map { DisplayRowMapper.map(getDisplayInfo(), it) }
+       SharedFlow(replay 1).map { DisplayRowMapper.sections/hero(getDisplayInfo(), it) }
   -> DisplayRepository -> DisplayDataSource (DisplayManager, displayMetrics)
 
 DeviceFragment  onResume -> DeviceViewModel.onResumed(); permission granted -> refresh()

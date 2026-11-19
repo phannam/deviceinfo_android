@@ -268,8 +268,8 @@
 
     <!-- Display tab -->
     <string name="label_display_resolution">Resolution</string>
-    <string name="label_display_density_dpi">Density</string>
-    <string name="label_display_density">Density scale</string>
+    <string name="label_display_density_dpi">Display dpi</string>
+    <string name="label_display_density">Logical density</string>
     <string name="label_display_xdpi">Horizontal DPI (xdpi)</string>
     <string name="label_display_ydpi">Vertical DPI (ydpi)</string>
     <string name="label_display_font_scale">Font scale</string>
@@ -392,6 +392,27 @@
     <string name="value_inches">%1$.2f in</string>
     <string name="value_hz_int">%1$d Hz</string>
     <string name="value_hz_decimal">%1$.2f Hz</string>
+    <string name="section_display_brightness">Brightness &amp; timeout</string>
+    <string name="section_display_density">Density</string>
+    <string name="hero_display_default">Built-in screen</string>
+    <string name="label_display_name">Display name</string>
+    <string name="label_display_resolution_class">Resolution class</string>
+    <string name="label_display_aspect_ratio">Aspect ratio</string>
+    <string name="label_display_pixel_density">Pixel density</string>
+    <string name="label_display_hdr_luminance">HDR peak luminance</string>
+    <string name="label_display_brightness_mode">Brightness mode</string>
+    <string name="label_display_screen_timeout">Screen timeout</string>
+    <string name="label_display_scaled_density">Scaled density</string>
+    <string name="label_display_smallest_width">Smallest width</string>
+    <string name="value_brightness_adaptive">Adaptive</string>
+    <string name="value_brightness_manual">Manual</string>
+    <string name="value_timeout_never">Never</string>
+    <string name="value_duration_minutes">%1$d min</string>
+    <string name="value_duration_seconds">%1$d s</string>
+    <string name="value_nits">%1$d nits</string>
+    <string name="value_ppi">%1$d ppi</string>
+    <string name="value_dp">%1$d dp</string>
+    <string name="value_dpi_with_dp">%1$.1f dpi (%2$d dp)</string>
     <string name="value_hdr_none">Not supported</string>
 
     <!-- Memory & Storage -->

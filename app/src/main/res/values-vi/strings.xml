@@ -233,8 +233,8 @@
 
     <!-- Display tab -->
     <string name="label_display_resolution">Độ phân giải</string>
-    <string name="label_display_density_dpi">Mật độ điểm ảnh</string>
-    <string name="label_display_density">Hệ số mật độ</string>
+    <string name="label_display_density_dpi">DPI hiển thị</string>
+    <string name="label_display_density">Mật độ logic</string>
     <string name="label_display_xdpi">DPI ngang (xdpi)</string>
     <string name="label_display_ydpi">DPI dọc (ydpi)</string>
     <string name="label_display_font_scale">Tỉ lệ phông chữ</string>
@@ -356,6 +356,27 @@
     <string name="value_inches">%1$.2f inch</string>
     <string name="value_hz_int">%1$d Hz</string>
     <string name="value_hz_decimal">%1$.2f Hz</string>
+    <string name="section_display_brightness">Độ sáng &amp; thời gian chờ</string>
+    <string name="section_display_density">Mật độ</string>
+    <string name="hero_display_default">Màn hình tích hợp</string>
+    <string name="label_display_name">Tên màn hình</string>
+    <string name="label_display_resolution_class">Chuẩn độ phân giải</string>
+    <string name="label_display_aspect_ratio">Tỉ lệ khung hình</string>
+    <string name="label_display_pixel_density">Mật độ điểm ảnh</string>
+    <string name="label_display_hdr_luminance">Độ sáng HDR tối đa</string>
+    <string name="label_display_brightness_mode">Chế độ độ sáng</string>
+    <string name="label_display_screen_timeout">Tự tắt màn hình</string>
+    <string name="label_display_scaled_density">Mật độ chữ (scaled)</string>
+    <string name="label_display_smallest_width">Chiều rộng nhỏ nhất</string>
+    <string name="value_brightness_adaptive">Tự động</string>
+    <string name="value_brightness_manual">Thủ công</string>
+    <string name="value_timeout_never">Không bao giờ</string>
+    <string name="value_duration_minutes">%1$d phút</string>
+    <string name="value_duration_seconds">%1$d giây</string>
+    <string name="value_nits">%1$d nit</string>
+    <string name="value_ppi">%1$d ppi</string>
+    <string name="value_dp">%1$d dp</string>
+    <string name="value_dpi_with_dp">%1$.1f dpi (%2$d dp)</string>
     <string name="value_hdr_none">Không hỗ trợ</string>
 
     <!-- Memory & Storage -->
