@@ -1,0 +1,3 @@
+[submodule "core"]
+	path = core
+	url = git@github.com:phannam/core_libs.git
